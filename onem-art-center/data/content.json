@@ -1,0 +1,968 @@
+{
+  "_s": [
+    {
+      "image": "./images/pasted_file_IvbZeJ_image_eb94a25a.png",
+      "tag": "GUINNESS WORLD RECORD",
+      "title": "世 界 之 最 之 上",
+      "subtitle": "WHERE LEGENDARY MOMENTS BEGIN"
+    },
+    {
+      "image": "./images/pasted_file_lH4Drs_image_471e02c0.png",
+      "tag": "BRAND SCULPTURE",
+      "title": "旋 转 · 上 升",
+      "subtitle": "PARAMETRIC ART INSTALLATION",
+      "dark": true
+    },
+    {
+      "image": "./images/pasted_file_PTnSmk_image_e77e5d27.png",
+      "tag": "ARCHITECTURE",
+      "title": "螺 旋 天 际",
+      "subtitle": "SPIRAL TO THE SKY"
+    }
+  ],
+  "j2": [
+    {
+      "id": "1",
+      "title": "螺旋·上升",
+      "subtitle": "当代艺术邀请展",
+      "artist": "UCCA 尤伦斯艺术中心",
+      "period": "2026.02.15 — 2026.05.30",
+      "tag": "当期展览",
+      "image": "./images/onem-art-gallery_57a9c0eb.jpg"
+    },
+    {
+      "id": "2",
+      "title": "珠江之舞",
+      "subtitle": "城市影像艺术展",
+      "artist": "多位国际艺术家联展",
+      "period": "2026.03.01 — 2026.06.15",
+      "tag": "即将开幕",
+      "image": "./images/pasted_file_wsg0ze_image_44e90157.png"
+    }
+  ],
+  "D2": [
+    {
+      "id": "1",
+      "title": "艺术家面对面",
+      "type": "艺术讲座",
+      "date": "3月8日 周六",
+      "time": "14:00 — 16:00",
+      "seats": "剩余 12 席",
+      "hot": true
+    },
+    {
+      "id": "2",
+      "title": "儿童美学工作坊",
+      "type": "亲子活动",
+      "date": "3月9日 周日",
+      "time": "10:00 — 12:00",
+      "seats": "剩余 8 席",
+      "hot": false
+    },
+    {
+      "id": "3",
+      "title": "AR 沉浸式体验",
+      "type": "互动体验",
+      "date": "3月15日 周六",
+      "time": "全天开放",
+      "seats": "无限名额",
+      "hot": true
+    }
+  ],
+  "N2": [
+    {
+      "name": "UCCA 艺术中心",
+      "en": "Art Center",
+      "desc": "B1F · 展览 / 文创 / 讲座",
+      "color": "#D40C1D",
+      "path": "/explore"
+    },
+    {
+      "name": "One Mall",
+      "en": "Luxury Retail",
+      "desc": "2-5F · 奢品 / 餐饮 / 买手店",
+      "color": "#0D0D0D",
+      "path": "/services"
+    },
+    {
+      "name": "One Sport",
+      "en": "Fitness Center",
+      "desc": "6-7F · 健身 / 泳池 / 课程",
+      "color": "#555",
+      "path": "/services"
+    },
+    {
+      "name": "One Club",
+      "en": "Sky Club",
+      "desc": "32-33F · 海丝会 / 社交",
+      "color": "#8B6914",
+      "path": "/silk-road"
+    },
+    {
+      "name": "One House",
+      "en": "Luxury Penthouse",
+      "desc": "28-40F · 高定私邸 / 江景",
+      "color": "#C8A96E",
+      "path": "/one-house"
+    }
+  ],
+  "Tm": [
+    {
+      "id": "1",
+      "title": "螺旋·上升",
+      "subtitle": "当代艺术邀请展",
+      "period": "2026.02.15 — 2026.05.30",
+      "status": "当期",
+      "image": "./images/onem-art-gallery_57a9c0eb.jpg",
+      "floor": "B1F",
+      "tickets": "免费预约"
+    },
+    {
+      "id": "2",
+      "title": "珠江之舞",
+      "subtitle": "城市影像艺术展",
+      "period": "2026.03.01 — 2026.06.15",
+      "status": "即将",
+      "image": "./images/onem-hero-building_08ace32f.jpg",
+      "floor": "B1F",
+      "tickets": "¥ 88"
+    },
+    {
+      "id": "3",
+      "title": "无柱·无界",
+      "subtitle": "建筑与艺术的对话",
+      "period": "2025.12.01 — 2026.02.28",
+      "status": "往期",
+      "image": "./images/onem-hero-staircase_98162b88.jpg",
+      "floor": "1F",
+      "tickets": "已结束"
+    }
+  ],
+  "k2": [
+    {
+      "id": "1",
+      "title": "艺术家面对面",
+      "type": "讲座",
+      "date": "3月8日",
+      "time": "14:00",
+      "seats": 12,
+      "total": 30,
+      "price": "免费"
+    },
+    {
+      "id": "2",
+      "title": "儿童美学工作坊",
+      "type": "亲子",
+      "date": "3月9日",
+      "time": "10:00",
+      "seats": 8,
+      "total": 20,
+      "price": "¥ 128/组"
+    },
+    {
+      "id": "3",
+      "title": "AR 沉浸式体验",
+      "type": "互动",
+      "date": "3月15日",
+      "time": "全天",
+      "seats": 999,
+      "total": 999,
+      "price": "¥ 58"
+    },
+    {
+      "id": "4",
+      "title": "当代艺术沙龙",
+      "type": "沙龙",
+      "date": "3月22日",
+      "time": "19:00",
+      "seats": 20,
+      "total": 40,
+      "price": "¥ 168"
+    },
+    {
+      "id": "5",
+      "title": "音乐与装置艺术夜",
+      "type": "演出",
+      "date": "3月28日",
+      "time": "20:00",
+      "seats": 5,
+      "total": 80,
+      "price": "¥ 288"
+    }
+  ],
+  "M2": [
+    {
+      "id": "1",
+      "name": "艺品呈",
+      "type": "米其林星级",
+      "floor": "5F",
+      "price": "¥ 688+/位",
+      "cuisine": "新派粤菜",
+      "wait": "需提前3天预订",
+      "img": "./images/onem-dining_1d8ed269.jpg"
+    },
+    {
+      "id": "2",
+      "name": "ONE CAFÉ",
+      "type": "精品咖啡",
+      "floor": "2F",
+      "price": "¥ 58+/杯",
+      "cuisine": "咖啡 / 轻食",
+      "wait": "即时可用",
+      "img": "./images/unsplash_18606cba.jpg"
+    },
+    {
+      "id": "3",
+      "name": "日料主理人",
+      "type": "明星主理",
+      "floor": "3F",
+      "price": "¥ 388+/位",
+      "cuisine": "日式料理",
+      "wait": "需提前1天预订",
+      "img": "./images/unsplash_f500e8bc.jpg"
+    }
+  ],
+  "Om": [
+    {
+      "id": "1",
+      "name": "ONE 招牌拿铁",
+      "desc": "精品豆 · 丝滑口感",
+      "price": 58,
+      "tag": "招牌"
+    },
+    {
+      "id": "2",
+      "name": "艺术家特调",
+      "desc": "当季限定 · 创意风味",
+      "price": 68,
+      "tag": "限定"
+    },
+    {
+      "id": "3",
+      "name": "黑白美式",
+      "desc": "深烘单品 · 纯粹力量",
+      "price": 48,
+      "tag": ""
+    },
+    {
+      "id": "4",
+      "name": "燕麦馥芮白",
+      "desc": "轻盈植物基 · 清爽",
+      "price": 62,
+      "tag": ""
+    }
+  ],
+  "H2": [
+    {
+      "id": "1",
+      "name": "高强度间歇训练",
+      "type": "HIIT",
+      "time": "07:00 — 08:00",
+      "trainer": "Alex",
+      "seats": 3
+    },
+    {
+      "id": "2",
+      "name": "瑜伽冥想",
+      "type": "YOGA",
+      "time": "09:00 — 10:00",
+      "trainer": "Luna",
+      "seats": 8
+    },
+    {
+      "id": "3",
+      "name": "芭蕾塑形",
+      "type": "DANCE",
+      "time": "11:00 — 12:00",
+      "trainer": "Mia",
+      "seats": 5
+    },
+    {
+      "id": "4",
+      "name": "拳击搏击",
+      "type": "BOXING",
+      "time": "18:00 — 19:00",
+      "trainer": "Max",
+      "seats": 2
+    }
+  ],
+  "ec": [
+    {
+      "name": "探索会员",
+      "en": "EXPLORER",
+      "min": 0,
+      "max": 2000,
+      "color": "#888"
+    },
+    {
+      "name": "艺术会员",
+      "en": "ARTIST",
+      "min": 2000,
+      "max": 8000,
+      "color": "#0D0D0D"
+    },
+    {
+      "name": "臻享会员",
+      "en": "PRESTIGE",
+      "min": 8000,
+      "max": 20000,
+      "color": "#8B6914"
+    },
+    {
+      "name": "海丝会",
+      "en": "SILK ROAD",
+      "min": 20000,
+      "max": 999999999,
+      "color": "#D40C1D"
+    }
+  ],
+  "G2": [
+    {
+      "id": "1",
+      "type": "展览预约",
+      "name": "螺旋·上升 当代艺术展",
+      "date": "2026.03.08 14:00",
+      "status": "待使用",
+      "statusColor": "#D40C1D"
+    },
+    {
+      "id": "2",
+      "type": "活动报名",
+      "name": "艺术家面对面讲座",
+      "date": "2026.03.08 14:00",
+      "status": "待使用",
+      "statusColor": "#D40C1D"
+    },
+    {
+      "id": "3",
+      "type": "餐饮预订",
+      "name": "艺品呈 · 2位",
+      "date": "2026.03.10 19:30",
+      "status": "已确认",
+      "statusColor": "#0D0D0D"
+    },
+    {
+      "id": "4",
+      "type": "课程预约",
+      "name": "瑜伽冥想 · Luna教练",
+      "date": "2026.03.09 09:00",
+      "status": "已完成",
+      "statusColor": "#888"
+    }
+  ],
+  "U2": [
+    {
+      "id": "1",
+      "name": "咖啡8折券",
+      "desc": "ONE CAFÉ 全场通用",
+      "expire": "2026.04.30",
+      "used": false
+    },
+    {
+      "id": "2",
+      "name": "展览免票券",
+      "desc": "指定展览免费入场",
+      "expire": "2026.03.31",
+      "used": false
+    },
+    {
+      "id": "3",
+      "name": "健身体验券",
+      "desc": "One Sport 单次体验",
+      "expire": "2026.03.15",
+      "used": true
+    }
+  ],
+  "L2": [
+    {
+      "icon": "🎓",
+      "title": "全球教育特权",
+      "desc": "国际留学资源直通"
+    },
+    {
+      "icon": "🏥",
+      "title": "全球医疗特权",
+      "desc": "顶尖医疗资源绿通"
+    },
+    {
+      "icon": "💎",
+      "title": "全球消费特权",
+      "desc": "顶奢衣食住行体验"
+    },
+    {
+      "icon": "🌏",
+      "title": "全球资产特权",
+      "desc": "横跨东西资产配置"
+    },
+    {
+      "icon": "🎖️",
+      "title": "全球身份特权",
+      "desc": "顶级圈层互认体系"
+    }
+  ],
+  "X2": [
+    {
+      "title": "旋转的记忆",
+      "artist": "张晓刚",
+      "medium": "布面油画",
+      "size": "200×300cm"
+    },
+    {
+      "title": "上升的力量",
+      "artist": "刘小东",
+      "medium": "综合材料",
+      "size": "180×240cm"
+    },
+    {
+      "title": "无限循环",
+      "artist": "曾梵志",
+      "medium": "装置艺术",
+      "size": "可变尺寸"
+    },
+    {
+      "title": "红色螺旋",
+      "artist": "蔡国强",
+      "medium": "火药绘画",
+      "size": "400×600cm"
+    }
+  ],
+  "$2": [
+    {
+      "category": "前菜",
+      "en": "APPETIZER",
+      "items": [
+        {
+          "name": "鱼子酱配珍珠",
+          "price": 188,
+          "desc": "进口鱼子酱 · 珍珠贝母"
+        },
+        {
+          "name": "松露鹅肝冻",
+          "price": 228,
+          "desc": "法国鹅肝 · 黑松露"
+        }
+      ]
+    },
+    {
+      "category": "主菜",
+      "en": "MAIN COURSE",
+      "items": [
+        {
+          "name": "和牛西冷 A5",
+          "price": 688,
+          "desc": "日本宫崎和牛 · 配时令蔬菜"
+        },
+        {
+          "name": "龙虾天使面",
+          "price": 388,
+          "desc": "波士顿龙虾 · 手工天使面"
+        },
+        {
+          "name": "黑松露烩饭",
+          "price": 328,
+          "desc": "意大利米 · 新鲜黑松露"
+        }
+      ]
+    },
+    {
+      "category": "甜品",
+      "en": "DESSERT",
+      "items": [
+        {
+          "name": "抹茶熔岩",
+          "price": 128,
+          "desc": "宇治抹茶 · 白巧克力熔岩"
+        },
+        {
+          "name": "法式焦糖布蕾",
+          "price": 98,
+          "desc": "马达加斯加香草 · 焦糖"
+        }
+      ]
+    }
+  ],
+  "Mm": [
+    {
+      "id": "1",
+      "name": "OneM 文创礼盒",
+      "desc": "限量版艺术文创套装",
+      "points": 2000,
+      "img": "🎁",
+      "stock": 12
+    },
+    {
+      "id": "2",
+      "name": "展览免票券 × 2",
+      "desc": "指定展览双人免费入场",
+      "points": 1500,
+      "img": "🎫",
+      "stock": 50
+    },
+    {
+      "id": "3",
+      "name": "咖啡月卡",
+      "desc": "ONE CAFÉ 当月无限次",
+      "points": 3000,
+      "img": "☕",
+      "stock": 8
+    },
+    {
+      "id": "4",
+      "name": "健身体验课 × 3",
+      "desc": "One Sport 私教体验",
+      "points": 2500,
+      "img": "💪",
+      "stock": 20
+    },
+    {
+      "id": "5",
+      "name": "艺品呈代金券",
+      "desc": "餐饮消费满 500 抵 100",
+      "points": 1000,
+      "img": "🍽️",
+      "stock": 30
+    },
+    {
+      "id": "6",
+      "name": "红楼梯 VIP 打卡",
+      "desc": "专属时段 · 无限拍摄",
+      "points": 800,
+      "img": "📸",
+      "stock": 15
+    }
+  ],
+  "ev": [
+    {
+      "title": "每日签到",
+      "points": "+10",
+      "done": true
+    },
+    {
+      "title": "浏览展览详情",
+      "points": "+20",
+      "done": false
+    },
+    {
+      "title": "分享小程序",
+      "points": "+30",
+      "done": false
+    },
+    {
+      "title": "预约活动",
+      "points": "+50",
+      "done": false
+    }
+  ],
+  "Hm": [
+    {
+      "id": "1",
+      "plate": "粤A·88M01",
+      "enterTime": "2026.03.01 09:15",
+      "exitTime": "2026.03.01 14:30",
+      "duration": "5小时15分",
+      "fee": "¥ 40",
+      "status": "已缴费"
+    },
+    {
+      "id": "2",
+      "plate": "粤A·88M01",
+      "enterTime": "2026.02.28 10:00",
+      "exitTime": "2026.02.28 18:45",
+      "duration": "8小时45分",
+      "fee": "¥ 60",
+      "status": "已缴费"
+    },
+    {
+      "id": "3",
+      "plate": "粤A·88M01",
+      "enterTime": "2026.02.27 08:30",
+      "exitTime": "2026.02.27 20:00",
+      "duration": "11小时30分",
+      "fee": "¥ 80",
+      "status": "已缴费"
+    }
+  ],
+  "sv": [
+    {
+      "id": "1",
+      "name": "标准月卡",
+      "price": "¥ 800/月",
+      "desc": "B1-B2 普通车位",
+      "features": [
+        "不限次数出入",
+        "B1-B2 层通用",
+        "7×24 小时"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "尊享月卡",
+      "price": "¥ 1,500/月",
+      "desc": "B1 专属车位",
+      "features": [
+        "固定专属车位",
+        "B1 层优选位置",
+        "免费洗车 2 次/月"
+      ],
+      "highlight": true
+    },
+    {
+      "id": "3",
+      "name": "年度至尊",
+      "price": "¥ 15,000/年",
+      "desc": "B1 VIP 车位",
+      "features": [
+        "B1 层 VIP 车位",
+        "免费洗车 4 次/月",
+        "代客泊车服务"
+      ]
+    }
+  ],
+  "iv": [
+    {
+      "id": "1",
+      "title": "3月电梯维保通知",
+      "date": "2026.03.01",
+      "tag": "维保",
+      "urgent": false
+    },
+    {
+      "id": "2",
+      "title": "春季消防演练安排",
+      "date": "2026.02.28",
+      "tag": "安全",
+      "urgent": true
+    },
+    {
+      "id": "3",
+      "title": "B1层停车场夜间施工通知",
+      "date": "2026.02.27",
+      "tag": "施工",
+      "urgent": false
+    },
+    {
+      "id": "4",
+      "title": "OneM 艺术中心节假日安排",
+      "date": "2026.02.25",
+      "tag": "通知",
+      "urgent": false
+    }
+  ],
+  "cv": [
+    {
+      "id": "1",
+      "type": "报修",
+      "title": "15F 空调制冷异常",
+      "status": "处理中",
+      "time": "2026.03.01 10:30",
+      "progress": 60
+    },
+    {
+      "id": "2",
+      "type": "保洁",
+      "title": "18F 公共区域深度清洁",
+      "status": "已完成",
+      "time": "2026.02.28 14:00",
+      "progress": 100
+    },
+    {
+      "id": "3",
+      "type": "报修",
+      "title": "12F 会议室投影仪故障",
+      "status": "已派单",
+      "time": "2026.02.27 09:15",
+      "progress": 30
+    }
+  ],
+  "ov": [
+    {
+      "id": "1",
+      "name": "云端会议室",
+      "floor": "15F",
+      "capacity": "8人",
+      "status": "可预约",
+      "features": [
+        "投影仪",
+        "视频会议",
+        "白板"
+      ],
+      "timeSlots": [
+        "09:00",
+        "10:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ]
+    },
+    {
+      "id": "2",
+      "name": "星空会议室",
+      "floor": "15F",
+      "capacity": "16人",
+      "status": "使用中",
+      "features": [
+        "投影仪",
+        "视频会议",
+        "音响系统"
+      ],
+      "timeSlots": [
+        "14:00",
+        "15:00"
+      ]
+    },
+    {
+      "id": "3",
+      "name": "董事会议厅",
+      "floor": "32F",
+      "capacity": "30人",
+      "status": "可预约",
+      "features": [
+        "全景落地窗",
+        "双屏投影",
+        "同声传译"
+      ],
+      "timeSlots": [
+        "09:00",
+        "10:00",
+        "11:00",
+        "14:00",
+        "15:00",
+        "16:00"
+      ]
+    }
+  ],
+  "dv": [
+    {
+      "id": "1",
+      "title": "海丝会年度盛典",
+      "date": "2026.06.18",
+      "location": "32F 天际会所",
+      "tag": "年度"
+    },
+    {
+      "id": "2",
+      "title": "全球资产配置私享会",
+      "date": "2026.04.12",
+      "location": "33F 董事厅",
+      "tag": "投资"
+    },
+    {
+      "id": "3",
+      "title": "国际教育资源对接沙龙",
+      "date": "2026.03.28",
+      "location": "32F 沙龙厅",
+      "tag": "教育"
+    }
+  ],
+  "fv": [
+    {
+      "name": "专属管家",
+      "desc": "7×24 小时一对一服务",
+      "icon": "👤"
+    },
+    {
+      "name": "商务秘书",
+      "desc": "行程安排 · 会务协调",
+      "icon": "📋"
+    },
+    {
+      "name": "法务顾问",
+      "desc": "合同审核 · 法律咨询",
+      "icon": "⚖️"
+    },
+    {
+      "name": "私人定制",
+      "desc": "全球资源 · 专属方案",
+      "icon": "🎯"
+    }
+  ],
+  "us": [
+    {
+      "image": "./images/onehouse-living-room-jmJD6KsnS32hX2zNRAgEny.webp",
+      "title": "双层挑高客厅",
+      "desc": "约6米层高 · 270°珠江全景 · 意大利大理石地面"
+    },
+    {
+      "image": "./images/onehouse-bedroom-BFtzaFsTUjLCMxmnLCPUnd.webp",
+      "title": "主卧套房",
+      "desc": "珠江夜景 · 人字拼橡木地板 · 独立衣帽间"
+    },
+    {
+      "image": "./images/onehouse-bathroom-neGbhAwfZcTB4Lgd4DuqWZ.webp",
+      "title": "主卫浴室",
+      "desc": "卡拉卡塔大理石 · 独立浴缸 · 城市天际线"
+    },
+    {
+      "image": "./images/onehouse-terrace-mBvwuKjAZsApzVDRQiUVAE.webp",
+      "title": "环绕式露台",
+      "desc": "珠江日落 · 广州塔全景 · 私人花园"
+    }
+  ],
+  "oa": [
+    {
+      "id": "a",
+      "name": "A 户型",
+      "area": "约 280 m²",
+      "rooms": "4 室 2 厅 3 卫",
+      "floor": "28-33F",
+      "price": "¥ 2,800 万起",
+      "features": [
+        "双层挑高客厅",
+        "270° 环幕江景",
+        "独立书房",
+        "环绕式露台"
+      ],
+      "image": "./images/onehouse-floorplan-RNAVKUyXYuCALd3hB6MX35.webp"
+    },
+    {
+      "id": "b",
+      "name": "B 户型",
+      "area": "约 380 m²",
+      "rooms": "5 室 3 厅 4 卫",
+      "floor": "34-38F",
+      "price": "¥ 3,800 万起",
+      "features": [
+        "三面采光",
+        "私人电梯入户",
+        "双主卧套房",
+        "空中花园"
+      ],
+      "image": "./images/onehouse-floorplan-RNAVKUyXYuCALd3hB6MX35.webp"
+    },
+    {
+      "id": "c",
+      "name": "C 户型 · 顶层复式",
+      "area": "约 520 m²",
+      "rooms": "6 室 4 厅 5 卫",
+      "floor": "39-40F",
+      "price": "面议",
+      "features": [
+        "复式结构",
+        "私人泳池",
+        "360° 全景",
+        "专属管家通道"
+      ],
+      "image": "./images/onehouse-floorplan-RNAVKUyXYuCALd3hB6MX35.webp"
+    }
+  ],
+  "hv": [
+    {
+      "icon": "🏗",
+      "label": "层高",
+      "value": "约 6 米",
+      "desc": "双层挑高大堂级客厅"
+    },
+    {
+      "icon": "🌊",
+      "label": "景观",
+      "value": "270°",
+      "desc": "珠江 + 广州塔全景"
+    },
+    {
+      "icon": "🏢",
+      "label": "楼层",
+      "value": "28-40F",
+      "desc": "城市天际线之上"
+    },
+    {
+      "icon": "🎨",
+      "label": "艺术",
+      "value": "UCCA",
+      "desc": "与世界级艺术共居"
+    }
+  ],
+  "gv": [
+    {
+      "name": "UCCA 艺术中心",
+      "floor": "B1F",
+      "type": "文化"
+    },
+    {
+      "name": "One Mall 奢品零售",
+      "floor": "2-5F",
+      "type": "商业"
+    },
+    {
+      "name": "米其林星级餐厅",
+      "floor": "5F",
+      "type": "餐饮"
+    },
+    {
+      "name": "ONE CAFÉ",
+      "floor": "2F",
+      "type": "社交"
+    },
+    {
+      "name": "One Sport 健身中心",
+      "floor": "6-7F",
+      "type": "运动"
+    },
+    {
+      "name": "海丝会 Sky Club",
+      "floor": "32-33F",
+      "type": "社交"
+    },
+    {
+      "name": "空中花园",
+      "floor": "顶层",
+      "type": "休闲"
+    },
+    {
+      "name": "24h 礼宾服务",
+      "floor": "大堂",
+      "type": "服务"
+    }
+  ],
+  "_m": [
+    {
+      "id": "morning-1",
+      "time": "10:00 — 10:30",
+      "remaining": 8
+    },
+    {
+      "id": "morning-2",
+      "time": "10:30 — 11:00",
+      "remaining": 5
+    },
+    {
+      "id": "morning-3",
+      "time": "11:00 — 11:30",
+      "remaining": 12
+    },
+    {
+      "id": "morning-4",
+      "time": "11:30 — 12:00",
+      "remaining": 3
+    },
+    {
+      "id": "afternoon-1",
+      "time": "14:00 — 14:30",
+      "remaining": 10
+    },
+    {
+      "id": "afternoon-2",
+      "time": "14:30 — 15:00",
+      "remaining": 6
+    },
+    {
+      "id": "afternoon-3",
+      "time": "15:00 — 15:30",
+      "remaining": 9
+    },
+    {
+      "id": "afternoon-4",
+      "time": "15:30 — 16:00",
+      "remaining": 4
+    },
+    {
+      "id": "afternoon-5",
+      "time": "16:00 — 16:30",
+      "remaining": 11
+    },
+    {
+      "id": "afternoon-6",
+      "time": "16:30 — 17:00",
+      "remaining": 7
+    }
+  ]
+}

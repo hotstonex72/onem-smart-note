@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>OneClub 海丝会 · 世界主题文化经贸交流平台</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+<style>
+:root{
+  --navy:#071224;
+  --navy2:#0C1D38;
+  --navy3:#12294D;
+  --blue:#2E6BE6;
+  --blue-light:#6EA8FF;
+  --gold:#B98A55;
+  --gold-light:#D9B98C;
+  --silver:#C4CBD6;
+  --silver-dim:#8E99AB;
+  --ink:#E9EEF6;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:"Songti SC","STSong","Noto Serif SC",serif;
+  background:#04090F;color:var(--ink);
+}
+#app{
+  max-width:480px;margin:0 auto;min-height:100vh;background:var(--navy);
+  position:relative;box-shadow:0 0 60px rgba(0,0,0,.8);
+}
+.page{display:none;padding-bottom:78px;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- 通用 ---------- */
+.serif-en{font-family:"Didot","Bodoni MT","Times New Roman",serif;letter-spacing:.14em}
+.sec{padding:38px 24px}
+.sec-kicker{font-size:10.5px;letter-spacing:.4em;color:var(--blue-light);margin-bottom:12px;text-transform:uppercase}
+.sec-title{font-size:24px;font-weight:600;letter-spacing:.1em;color:#F3EDDF}
+.sec-title em{font-style:normal;color:var(--gold-light)}
+.divider{width:46px;height:2px;background:linear-gradient(90deg,var(--gold),var(--blue));margin:14px 0 20px}
+p.body{font-size:13.5px;line-height:2.05;color:var(--silver);text-align:justify}
+p.body b{color:var(--gold-light);font-weight:600}
+
+/* ---------- 底部导航 ---------- */
+#tabbar{
+  position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+  width:100%;max-width:480px;height:64px;z-index:90;
+  background:linear-gradient(180deg,#0A1A32,#060F1E);
+  border-top:1px solid rgba(185,138,85,.4);
+  display:flex;
+}
+#tabbar button{
+  flex:1;background:none;border:none;color:var(--silver-dim);
+  font-family:inherit;font-size:12px;letter-spacing:.15em;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  cursor:pointer;transition:color .2s;
+}
+#tabbar button .ic{font-size:16px;line-height:1;font-family:"Didot","Times New Roman",serif}
+#tabbar button.on{color:var(--gold-light)}
+#tabbar button.on .ic{color:var(--blue-light)}
+
+/* ---------- 主页 ---------- */
+.hero{position:relative;height:80vh;min-height:540px;overflow:hidden;background:#050B16}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,9,15,.05) 45%,rgba(7,18,36,.92))}
+.hero .cap{position:absolute;left:24px;right:24px;bottom:36px}
+.hero .cap h1{font-size:30px;letter-spacing:.18em;font-weight:600;color:#F5EFE0}
+.hero .cap .slogan{margin-top:14px;font-size:13px;letter-spacing:.3em;color:var(--gold-light)}
+.hero .cap .slogan::before{content:"";display:inline-block;width:26px;height:1px;background:var(--blue-light);vertical-align:middle;margin-right:10px}
+.home-stats{display:flex;background:var(--navy2);border-top:1px solid rgba(185,138,85,.35);border-bottom:1px solid rgba(185,138,85,.35)}
+.home-stats div{flex:1;text-align:center;padding:20px 4px}
+.home-stats div+div{border-left:1px solid rgba(196,203,214,.12)}
+.home-stats b{display:block;font-size:19px;color:var(--gold-light);font-weight:600}
+.home-stats span{font-size:10px;letter-spacing:.14em;color:var(--silver-dim)}
+.about-head{display:flex;align-items:center;gap:22px;margin-bottom:22px}
+.about-head img{width:118px;height:118px;flex:none;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.about-logo{display:block;width:180px;max-width:56%;margin:0 auto 8px}
+.spaces{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.space{position:relative;overflow:hidden;background:var(--navy2);border:1px solid rgba(185,138,85,.28)}
+.space img{width:100%;height:150px;object-fit:cover;display:block;opacity:.9}
+.space .sp-name{padding:12px 12px 13px;font-size:13px;letter-spacing:.08em;color:#EFE7D6}
+.space .sp-name small{display:block;margin-top:4px;font-size:10px;letter-spacing:.08em;color:var(--silver-dim)}
+.space.wide{grid-column:1/-1}
+.space.wide img{height:170px}
+.map-box{margin-top:12px;border:1px solid rgba(185,138,85,.3);position:relative}
+.map-box img{width:100%;display:block;opacity:.92}
+.map-box .map-cap{padding:14px 16px;background:var(--navy2);font-size:11.5px;line-height:1.9;color:var(--silver)}
+.map-box .map-cap b{color:var(--gold-light)}
+.home-cta{
+  display:block;margin:30px 0 0;padding:16px;text-align:center;text-decoration:none;
+  background:linear-gradient(120deg,#123A7A,var(--blue));color:#EAF1FF;  letter-spacing:.3em;font-size:13px;border:1px solid var(--gold);
+}
+.footer{background:#050D1B;color:var(--silver-dim);text-align:center;padding:30px 20px 36px;font-size:10.5px;letter-spacing:.18em;line-height:2.1;border-top:1px solid rgba(185,138,85,.25)}
+.footer b{color:var(--gold-light);letter-spacing:.3em;font-size:12px}
+
+/* ---------- 功能配套与权益 ---------- */
+.feat{list-style:none;margin:6px 0 4px;padding:0}
+.feat li{position:relative;padding:10px 0 10px 20px;font-size:13px;line-height:1.9;color:var(--silver);border-bottom:1px solid rgba(185,138,85,.16)}
+.feat li:last-child{border-bottom:none}
+.feat li::before{content:"";position:absolute;left:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.sub-kicker{margin:30px 0 14px;font-size:15px;letter-spacing:.14em;color:var(--gold-light);display:flex;align-items:center;gap:12px}
+.sub-kicker small{font-size:9.5px;letter-spacing:.3em;color:var(--silver-dim);text-transform:uppercase}
+.sub-kicker::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(185,138,85,.5),transparent)}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(185,138,85,.28);border:1px solid rgba(185,138,85,.28)}
+.g9{background:var(--navy2);padding:14px 6px;text-align:center}
+.g9 b{display:block;font-size:12.5px;letter-spacing:.06em;color:#EFE7D6}
+.g9 i{display:block;margin-top:4px;font-style:normal;font-size:7.5px;letter-spacing:.12em;color:var(--silver-dim)}
+.g9 span{display:block;margin-top:5px;font-size:9.5px;color:var(--gold-light)}
+.rights{border-top:1px solid rgba(185,138,85,.25)}
+.right{display:flex;gap:14px;padding:13px 2px;border-bottom:1px solid rgba(185,138,85,.25);align-items:flex-start}
+.right em{font-style:normal;font-size:15px;color:var(--gold);min-width:26px;padding-top:1px}
+.right b{font-size:13.5px;letter-spacing:.08em;color:#EFE7D6}
+.right p{margin:5px 0 0;font-size:11.5px;line-height:1.8;color:var(--silver)}
+.comps{display:flex;flex-direction:column;gap:8px}
+.comp{display:flex;align-items:center;gap:12px;background:rgba(185,138,85,.08);border:1px solid rgba(185,138,85,.3);padding:11px 14px;font-size:12.5px;color:#EFE7D6;letter-spacing:.04em}
+.comp em{font-style:normal;color:var(--gold);font-size:12px}
+.fine{margin:12px 2px 0;font-size:10px;line-height:1.9;color:var(--silver-dim)}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grid6 .g6{background:var(--navy2);border:1px solid rgba(185,138,85,.28);padding:14px 4px;text-align:center}
+.g6 b{display:block;font-size:12.5px;letter-spacing:.06em;color:var(--gold-light)}
+.g6 span{display:block;margin-top:5px;font-size:9.5px;color:var(--silver-dim)}
+.discount{margin-top:26px;border:1px solid rgba(185,138,85,.4);background:rgba(185,138,85,.08);padding:14px 16px;font-size:12px;letter-spacing:.06em;color:var(--gold-light);text-align:center;line-height:1.8}
+
+/* ---------- 页头 ---------- */
+.phead{position:relative;padding:48px 24px 26px;overflow:hidden}
+.phead::after{content:"";position:absolute;right:-70px;top:-70px;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(46,107,230,.28),transparent 70%)}
+.phead h2{font-size:26px;letter-spacing:.14em;color:#F3EDDF}
+.phead .en{font-size:10px;letter-spacing:.4em;color:var(--blue-light);margin-top:8px}
+.phead.gold .en{color:var(--gold-light)}
+.phead .ph-badge{position:absolute;right:18px;top:26px;width:74px;height:74px;opacity:.95;animation:spin 90s linear infinite}
+
+/* ---------- 活动页 ---------- */
+.filterbar{display:flex;gap:10px;padding:16px 24px 4px;align-items:center}
+.dropdown{position:relative;flex:1}
+.dropdown .dd-btn{
+  width:100%;background:var(--navy2);border:1px solid rgba(185,138,85,.45);color:var(--ink);
+  font-family:inherit;font-size:12.5px;letter-spacing:.12em;padding:11px 14px;text-align:left;
+  display:flex;justify-content:space-between;align-items:center;cursor:pointer;
+}
+.dropdown .dd-btn::after{content:"▾";color:var(--gold);font-size:12px}
+.dropdown .dd-list{
+  display:none;position:absolute;top:100%;left:0;right:0;z-index:40;background:#102345;
+  border:1px solid rgba(185,138,85,.45);border-top:none;box-shadow:0 12px 24px rgba(0,0,0,.5);
+}
+.dropdown.open .dd-list{display:block}
+.dd-list div{padding:11px 14px;font-size:12.5px;letter-spacing:.1em;color:var(--silver);cursor:pointer}
+.dd-list div:hover,.dd-list div.sel{background:#1A3560;color:var(--gold-light)}
+.filter-count{font-size:11px;color:var(--silver-dim);white-space:nowrap}
+.waterfall{column-count:2;column-gap:12px;padding:16px 24px 8px}
+.wcard{break-inside:avoid;margin-bottom:12px;background:var(--navy2);border:1px solid rgba(185,138,85,.26);animation:fade .4s ease}
+.wcard img{width:100%;display:block}
+.wcard .wc-body{padding:14px 14px 16px}
+.wcard .wc-cat{font-size:10px;letter-spacing:.26em;color:var(--blue-light);margin-bottom:7px}
+.wcard h5{font-size:14.5px;letter-spacing:.05em;line-height:1.6;color:#F0E9DA;margin-bottom:7px}
+.wcard .wc-meta{font-size:10.5px;color:var(--silver-dim);letter-spacing:.05em;line-height:1.8}
+.wcard.txt{background:linear-gradient(150deg,#10234A,#0C1D38)}
+.wcard.goldcard{background:linear-gradient(150deg,#2A1E0E,#17110A);border-color:rgba(185,138,85,.55)}
+.wcard .wc-btn{
+  display:inline-block;margin-top:10px;font-size:10.5px;letter-spacing:.22em;color:var(--gold-light);
+  border-bottom:1px solid var(--gold);padding-bottom:3px;cursor:pointer;
+}
+.rhythm{margin:6px 24px 0;padding:18px;background:var(--navy2);border:1px solid rgba(46,107,230,.35)}
+.rhythm h4{font-size:14px;letter-spacing:.2em;color:var(--blue-light);margin-bottom:12px}
+.rhythm div{font-size:12px;line-height:2;color:var(--silver)}
+.rhythm b{color:var(--gold-light);font-weight:600}
+.note{text-align:center;font-size:10px;color:var(--silver-dim);letter-spacing:.14em;padding:10px 24px 20px}
+
+/* ---------- 品牌页 ---------- */
+.bcard{break-inside:avoid;margin-bottom:12px;background:var(--navy2);border:1px solid rgba(185,138,85,.26)}
+.bcard img{width:100%;display:block}
+.bcard .bc-body{padding:16px}
+.bcard .bc-no{font-size:10px;letter-spacing:.3em;color:var(--blue-light)}
+.bcard h5{font-size:15.5px;letter-spacing:.1em;margin:6px 0 4px;color:#F0E9DA}
+.bcard .bc-en{font-size:9.5px;letter-spacing:.24em;color:var(--silver-dim);text-transform:uppercase;margin-bottom:10px}
+.bcard p{font-size:11.5px;line-height:1.9;color:var(--silver)}
+.bcard.quote{background:linear-gradient(150deg,#12315F,#0A1C3A);border-color:rgba(46,107,230,.5)}
+.bcard.quote h5{color:#fff;font-size:16.5px;letter-spacing:.16em}
+.bcard.quote p{color:#B9C8E4}
+.bcard.goldcard{background:linear-gradient(150deg,#2A1E0E,#17110A);border-color:rgba(185,138,85,.55)}
+.bcard.goldcard h5{color:var(--gold-light)}
+
+/* ---------- 资源页 + 客服 ---------- */
+.res-list{padding:8px 24px}
+.ritem{display:flex;align-items:center;gap:16px;background:var(--navy2);border:1px solid rgba(185,138,85,.28);padding:18px 16px;margin-top:12px}
+.ritem .ri-ic{
+  width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--gold);
+  display:flex;align-items:center;justify-content:center;color:var(--gold-light);font-size:17px;
+}
+.ritem h5{font-size:14.5px;letter-spacing:.1em;margin-bottom:4px;color:#F0E9DA}
+.ritem p{font-size:11px;color:var(--silver-dim);line-height:1.7}
+.ritem .ri-go{margin-left:auto;color:var(--blue-light);font-size:16px;flex:none}
+
+.chat-wrap{margin:26px 24px 10px;background:#F6F1E4;border:1px solid rgba(185,138,85,.55);display:flex;flex-direction:column;overflow:hidden}
+.chat-top{
+  background:linear-gradient(120deg,#EFE7D2,#F9F4E8);color:#8A6538;
+  padding:13px 16px;font-size:13px;letter-spacing:.18em;display:flex;align-items:center;gap:9px;
+  border-bottom:1px solid rgba(185,138,85,.4);
+}
+.chat-top .dot{width:7px;height:7px;border-radius:50%;background:#3DBA7E;box-shadow:0 0 6px #3DBA7E}
+.chat-top small{margin-left:auto;font-size:9.5px;letter-spacing:.14em;color:#A39573}
+#chatBox{height:320px;overflow-y:auto;padding:16px 14px;background:#F6F1E4}
+.msg{margin-bottom:14px;display:flex}
+.msg .bubble{max-width:82%;padding:11px 14px;font-size:12.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word}
+.msg.ai{justify-content:flex-start}
+.msg.ai .bubble{background:#FFFFFF;border:1px solid rgba(185,138,85,.35);color:#3A4157;border-radius:2px 14px 14px 14px}
+.msg.me{justify-content:flex-end}
+.msg.me .bubble{background:linear-gradient(120deg,#8A6538,var(--gold));color:#FFF6E6;border-radius:14px 2px 14px 14px}
+.msg.sys{justify-content:center}
+.msg.sys .bubble{background:none;color:#A39573;font-size:10.5px;letter-spacing:.1em;padding:2px 0}
+.typing{display:inline-flex;gap:4px;padding:4px 0}
+.typing i{width:5px;height:5px;border-radius:50%;background:var(--blue-light);animation:tp 1s infinite}
+.typing i:nth-child(2){animation-delay:.18s}.typing i:nth-child(3){animation-delay:.36s}
+@keyframes tp{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.chat-input{display:flex;border-top:1px solid rgba(185,138,85,.4);background:#FDFAF2}
+.chat-input input{flex:1;border:none;outline:none;font-family:inherit;font-size:13px;padding:14px;background:transparent;color:#2E3550}
+.chat-input input::placeholder{color:#A39573}
+.chat-input button{
+  border:none;background:linear-gradient(120deg,#8A6538,var(--gold));color:#FFF6E6;
+  font-family:inherit;font-size:12.5px;letter-spacing:.24em;padding:0 22px;cursor:pointer;
+}
+.chat-input button:disabled{opacity:.5;cursor:not-allowed}
+.quick{display:flex;gap:8px;flex-wrap:wrap;padding:0 14px 12px;background:#F6F1E4}
+.quick span{
+  font-size:10.5px;letter-spacing:.08em;color:#8A6538;border:1px solid rgba(185,138,85,.5);
+  padding:6px 11px;border-radius:20px;cursor:pointer;background:#FFFFFF;
+}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ 主页 ============ -->
+  <section class="page active" id="page-home">
+    <div class="hero">
+      <img src="assets/oneclub-kv.jpg" alt="OneClub 海丝会">
+      <div class="mask"></div>
+      <div class="cap">
+        <h1>OneClub 海丝会</h1>
+        <div class="slogan">世界主题文化经贸交流平台</div>
+      </div>
+    </div>
+
+    <div class="home-stats">
+      <div><b>5000+</b><span>㎡ 垂直复合空间</span></div>
+      <div><b>32F/33F</b><span>双层天际会所</span></div>
+      <div><b>琶洲西区</b><span>数字经济核心区</span></div>
+    </div>
+
+    <div class="sec">
+      <img class="about-logo" src="assets/logo-bronze.png" alt="ONE CLUB 海丝会" style="width:160px;max-width:46%;margin-bottom:18px">
+      <p class="body">
+        OneClub 海丝会，是 <b>OneM 当代艺术中心</b>自有的高净值客户俱乐部与客户经营中台，雄踞广州琶洲
+        人工智能与数字经济试验区西区核心——新港东路 69 号，以超 5000㎡ 顶级垂直复合空间与
+        双层天际场域（32F/33F），构筑大湾区首个聚焦塔尖圈层的私属会员平台。
+      </p>
+      <p class="body" style="margin-top:14px">
+        以海上丝绸之路的开放精神为文化母体，海丝会定位<b>世界主题文化经贸交流平台</b>，秉承
+        「质感生活，知乐人生」之宗旨，汇聚金融投资、科创互联、先进制造与不动产领域的领军者——
+        把一次相遇，变成持续的圈层归属、信任关系与价值共生。
+      </p>
+    </div>
+
+    <div class="sec" style="padding-top:0">
+      <div class="sec-kicker">CLUB FACILITIES &amp; MEMBERSHIP</div>
+      <h3 class="sec-title">功能配套 <em>·</em> 权益服务</h3>
+      <div class="divider"></div>
+      <ul class="feat">
+        <li>造价过亿，顶级手笔；双层天际空间 32F / 33F</li>
+        <li>坐享广州天际核心视野</li>
+        <li>把全球先进的生活理念与海丝文化融入其中，为您打造私属的家的延伸</li>
+      </ul>
+
+      <div class="sub-kicker">九类功能配套<small>CLUB FACILITIES</small></div>
+      <div class="grid9">
+        <div class="g9"><b>社交客厅</b><i>SOCIAL LOUNGE</i><span>花园咖啡 · 32F</span></div>
+        <div class="g9"><b>精神栖所</b><i>SPIRITUAL RETREAT</i><span>书苑 · 影音室 32F</span></div>
+        <div class="g9"><b>星空畅游</b><i>STARRY SWIM</i><span>星空恒温泳池 6F</span></div>
+        <div class="g9"><b>活力之境</b><i>VITALITY ZONE</i><span>健身房 6F · 私教室 7F</span></div>
+        <div class="g9"><b>室内绿茵</b><i>INDOOR GREEN</i><span>32F</span></div>
+        <div class="g9"><b>弈趣空间</b><i>GAMES ROOM</i><span>32F</span></div>
+        <div class="g9"><b>亲子时光</b><i>FAMILY TIME</i><span>儿童乐园 32F</span></div>
+        <div class="g9"><b>盛宴之地</b><i>BANQUET HALL</i><span>珠水云山 33F</span></div>
+        <div class="g9"><b>高定商业</b><i>BESPOKE LIFESTYLE</i><span>奢尚生活 3-4F</span></div>
+      </div>
+
+      <div class="sub-kicker">空间巡礼<small>CLUB TOUR</small></div>
+      <div class="spaces">
+        <div class="space wide"><img src="assets/tour-venice.jpg" alt="OneClub 海丝会·威尼斯会客大厅" loading="lazy"><div class="sp-name">OneClub 海丝会 · 威尼斯会客大厅</div></div>
+        <div class="space"><img src="assets/tour-cafe.jpg" alt="花园咖啡·红酒房" loading="lazy"><div class="sp-name">花园咖啡 · 红酒房<small>32F</small></div></div>
+        <div class="space"><img src="assets/tour-library.jpg" alt="书苑·茶室" loading="lazy"><div class="sp-name">书苑 · 茶室<small>32F</small></div></div>
+        <div class="space"><img src="assets/tour-cinema.jpg" alt="影音室" loading="lazy"><div class="sp-name">影音室 · 7.4.2 声道<small>32F</small></div></div>
+        <div class="space"><img src="assets/tour-kids.jpg" alt="儿童乐园" loading="lazy"><div class="sp-name">儿童乐园<small>32F</small></div></div>
+        <div class="space"><img src="assets/tour-games.jpg" alt="弈趣空间" loading="lazy"><div class="sp-name">弈趣空间<small>32F</small></div></div>
+        <div class="space"><img src="assets/tour-banquet.jpg" alt="云山珠水" loading="lazy"><div class="sp-name">珠水云山<small>33F</small></div></div>
+        <div class="space"><img src="assets/tour-sicily.jpg" alt="西西里岛" loading="lazy"><div class="sp-name">西西里岛<small>33F</small></div></div>
+        <div class="space"><img src="assets/tour-abudhabi.jpg" alt="阿布扎比" loading="lazy"><div class="sp-name">阿布扎比<small>33F</small></div></div>
+      </div>
+
+      <div class="sub-kicker">三类会员权益<small>MEMBERSHIP</small></div>
+      <div class="rights">
+        <div class="right"><em>01</em><div><b>联盟会籍互通</b><p>提前预约使用联盟会所设施，并受邀参加联盟会所的会员活动。</p></div></div>
+        <div class="right"><em>02</em><div><b>会员专享权益</b><p>联动会员企业、商业合作伙伴、互惠俱乐部、奢憩酒店等领域顶尖资源。</p></div></div>
+        <div class="right"><em>03</em><div><b>海丝文化体验</b><p>海丝沿线城市文化探访、非遗体验、艺术鉴赏与主题研学。</p></div></div>
+      </div>
+
+      <div class="sub-kicker">会员五大免费权益<small>COMPLIMENTARY</small></div>
+      <div class="comps">
+        <div class="comp"><em>01</em>日间免费享用私人影院</div>
+        <div class="comp"><em>02</em>日间免费享用各种软硬饮料、茶歇等</div>
+        <div class="comp"><em>03</em>日间免费享用会议厅（10 人以内）</div>
+        <div class="comp"><em>04</em>免费享用健身游泳年卡</div>
+        <div class="comp"><em>05</em>免费享用生日宴会（10 人以内）</div>
+      </div>
+      <p class="fine">注：除免费享用会议厅和生日宴会外，以上免费特权会员最多可同行 4 人；所有会员免费权益为保证服务质素全部实行预约制。具体活动排期与预约方式，可咨询海丝会礼宾部。</p>
+
+      <div class="sub-kicker">六大系列活动<small>SIGNATURE EVENTS</small></div>
+      <div class="grid6">
+        <div class="g6"><b>名家智见</b><span>人文思想交流</span></div>
+        <div class="g6"><b>亲子时光</b><span>家庭情感联结</span></div>
+        <div class="g6"><b>艺术鉴赏</b><span>专属艺术通道</span></div>
+        <div class="g6"><b>全球视野</b><span>财经洞见研讨</span></div>
+        <div class="g6"><b>品味生活</b><span>品鉴与飨宴</span></div>
+        <div class="g6"><b>闭门私享</b><span>深度行业对话</span></div>
+      </div>
+
+      <div class="sub-kicker">品牌年度合作权益<small>BRAND PARTNERSHIP</small></div>
+      <div class="grid6">
+        <div class="g6"><b>品牌墙露出</b><span>LOGO 常年入驻会所</span></div>
+        <div class="g6"><b>冠名专属</b><span>年度 5–7 场</span></div>
+        <div class="g6"><b>专属分享</b><span>活动内设品牌时段</span></div>
+        <div class="g6"><b>伴手礼快闪</b><span>定制植入与展示</span></div>
+        <div class="g6"><b>官方推广</b><span>渠道联合品牌露出</span></div>
+        <div class="g6"><b>宴会席位</b><span>官方活动 VIP 优先</span></div>
+      </div>
+
+      <div class="discount">会员及会员单位尊享折扣 —— 场地租赁 · 活动策划 · 策展服务等</div>
+      <a class="home-cta" href="javascript:void(0)" onclick="goTab('res')">预约品鉴 · 咨询专属顾问</a>
+    </div>
+
+    <div class="footer">
+      <b>OneClub 海丝会</b><br>
+      广州 · 琶洲 新港东路 69 号 OneM 当代艺术中心<br>
+      世界主题文化经贸交流平台
+    </div>
+  </section>
+
+  <!-- ============ 活动页 ============ -->
+  <section class="page" id="page-act">
+    <div class="phead">
+      <img class="ph-badge" src="assets/badge-gold.png" alt="海丝会徽章">
+      <h2>圈层活动</h2>
+      <div class="en serif-en">CURATED EVENTS</div>
+    </div>
+    <div class="rhythm">
+      <h4>活动节奏 · 周有局 月有宴 季有事件</h4>
+      <div><b>每周</b> 8–12 人闭门小局：艺术导览 / 样板房家宴 / 主题茶酒</div>
+      <div><b>每月</b> 海丝夜宴或主题私享会（20–40 人）</div>
+      <div><b>每季</b> 联名事件：艺术、收藏、产业、健康</div>
+      <div><b>每年</b> 海丝文化年度盛典 · 藏家之夜</div>
+    </div>
+    <div class="filterbar" style="margin-top:14px">
+      <div class="dropdown" id="ddCat">
+        <button class="dd-btn" id="ddCatBtn">全部类型</button>
+        <div class="dd-list" id="ddCatList"></div>
+      </div>
+      <div class="dropdown" id="ddMonth">
+        <button class="dd-btn" id="ddMonthBtn">全部月份</button>
+        <div class="dd-list" id="ddMonthList"></div>
+      </div>
+    </div>
+    <div class="waterfall" id="actList"></div>
+    <p class="note">活动档期以主办方及海丝会官方通知为准</p>
+  </section>
+
+  <!-- ============ 品牌页 ============ -->
+  <section class="page" id="page-brand">
+    <div class="phead gold">
+      <img class="ph-badge" src="assets/badge-blue.png" alt="海丝会徽章">
+      <h2>合作品牌</h2>
+      <div class="en serif-en">PARTNER BRANDS</div>
+    </div>
+    <div style="padding:20px 24px 8px">
+      <img src="assets/brand-coming.jpg" alt="品牌矩阵待更新中" style="width:100%;display:block;border:1px solid rgba(185,138,85,.35)">
+    </div>
+  </section>
+
+  <!-- ============ 资源 + 客服页 ============ -->
+  <section class="page" id="page-res">
+    <div class="phead">
+      <img class="ph-badge" src="assets/badge-gold.png" alt="海丝会徽章">
+      <h2>合作资源</h2>
+      <div class="en serif-en">RESOURCES &amp; CONCIERGE</div>
+    </div>
+
+    <div class="res-list" id="resList"></div>
+
+    <div class="chat-wrap">
+      <div class="chat-top"><span class="dot"></span>海丝会 AI 礼宾顾问<small>24H ONLINE</small></div>
+      <div id="chatBox"></div>
+      <div class="quick" id="quickQs"></div>
+      <div class="chat-input">
+        <input id="chatInput" type="text" placeholder="向礼宾顾问提问…" maxlength="200">
+        <button id="chatSend">发送</button>
+      </div>
+    </div>
+
+    <div class="footer" style="margin-top:26px">
+      <b>OneClub 海丝会</b><br>
+      合作洽谈请洽 AI 礼宾顾问或到访会所
+    </div>
+  </section>
+
+  <!-- ============ 底部导航 ============ -->
+  <nav id="tabbar">
+    <button class="on" data-tab="home"><span class="ic">Ⅰ</span>主页</button>
+    <button data-tab="act"><span class="ic">Ⅱ</span>活动</button>
+    <button data-tab="brand"><span class="ic">Ⅲ</span>品牌</button>
+    <button data-tab="res"><span class="ic">Ⅳ</span>资源 · 客服</button>
+  </nav>
+</div>
+
+<script>
+/* ================= 数据（源自《海丝会策略与运营方案》） ================= */
+const ACTS = [
+  {cat:"海丝夜宴", month:"12月", img:"assets/kv-sail.jpg", title:"海丝有路 知己同席 · 创始理事闭门夜宴", meta:"12月下旬 · 顶层会所金色船灯家宴厅\n邀请制 · 20–40 人"},
+  {cat:"艺术导览", month:"12月", img:"assets/space-gallery.jpg", title:"UCCA 丸美术馆 · 藏家导览小局", meta:"每周 8–12 人闭门局 · 预约制"},
+  {cat:"主题茶酒", month:"12月", img:"assets/tea-blue.jpg", title:"午后海丝 · 艺术茶歇", meta:"咖啡 · 甜点 · 艺术私享\nOneM 顶层海丝会所"},
+  {cat:"藏家沙龙", month:"1月", img:"assets/gala.jpg", title:"藏家之夜 · 艺术与收藏闭门沙龙", meta:"1月 · 海丝会会所\n艺术 · 收藏 · 产业 · 健康"},
+  {cat:"海丝夜宴", month:"1月", text:true, gold:true, title:"知乐人生 · 会员迎新家宴", meta:"1月 · 顶层会所 · 邀请制"},
+];
+const BRANDS = [
+  {no:"01", img:"assets/building.jpg", name:"OneM 当代艺术中心", en:"ONEM · Above All", desc:"海丝会母体——琶洲西区核心艺术地标，集 UCCA 丸美术馆、顶层会所、艺术车库与高定艺术居所于一体。"},
+  {no:"02", img:"assets/space-gallery.jpg", name:"UCCA 丸美术馆", en:"UCCA × OneM", desc:"UCCA 尤伦斯当代艺术中心联袂打造，秉承全球艺术视野与专业策展标准，为城市创造艺术、商业与人文相互激荡的文化场域。"},
+  {no:"03", quote:true, name:"品牌联盟 · 共鉴非凡", desc:"海丝会携手艺术、收藏、产业与健康领域标杆品牌，以一致的格调与标准，为塔尖圈层呈现质感生活全场景。"},
+  {no:"04", img:"assets/space-ship.jpg", name:"古船艺术会所", en:"Ancient Ship Club", desc:"海丝文化母体的当代表达——金色古船艺术墙下的私享会客空间，承接夜宴、私董会与家宴。"},
+  {no:"05", gold:true, name:"金钥匙物业", en:"Golden Key Service", desc:"以金钥匙国际标准提供礼宾与交付服务，让每一次抵达皆有仪式感。"},
+  {no:"06", quote:true, name:"联名方向", desc:"豪车 · 腕表 · 名品 · 美酒 · 艺术——艺术车库与迎宾动线开放品牌联名赞助与品鉴合作。"},
+];
+const RESOURCES = [
+  {ic:"籍", name:"会籍共建", desc:"邀请制创始理事先行，年费 / 理事费会籍体系（定价经确认后发布）"},
+  {ic:"宴", name:"私宴与场地共建", desc:"海丝夜宴、主题私享会与场地定制，20–40 人高端局"},
+  {ic:"联", name:"品牌联名赞助", desc:"艺术 / 收藏 / 产业 / 健康联名事件，拉新与品牌声量"},
+  {ic:"享", name:"内容与二销分成", desc:"家宴与选品分成、生活方式联名，共建圈层消费生态"},
+];
+const QUICK = ["海丝会的会籍如何申请？","会所有哪些空间？","12月有哪些活动？","如何洽谈品牌联名？"];
+
+/* ================= Tab 切换 ================= */
+function goTab(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+name).classList.add('active');
+  document.querySelectorAll('#tabbar button').forEach(b=>b.classList.toggle('on', b.dataset.tab===name));
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('#tabbar button').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+
+/* ================= 活动页：下拉 + 瀑布流 ================= */
+let fCat="全部类型", fMonth="全部月份";
+const cats=["全部类型",...new Set(ACTS.map(a=>a.cat))];
+const months=["全部月份",...new Set(ACTS.map(a=>a.month))];
+
+function buildDropdown(ddId, btnId, listId, items, onPick){
+  const dd=document.getElementById(ddId), btn=document.getElementById(btnId), list=document.getElementById(listId);
+  list.innerHTML=items.map(t=>`<div data-v="${t}">${t}</div>`).join("");
+  btn.addEventListener('click',e=>{e.stopPropagation();
+    document.querySelectorAll('.dropdown').forEach(d=>{if(d!==dd)d.classList.remove('open')});
+    dd.classList.toggle('open');
+  });
+  list.querySelectorAll('div').forEach(it=>it.addEventListener('click',()=>{
+    btn.textContent=it.dataset.v; dd.classList.remove('open'); onPick(it.dataset.v);
+  }));
+}
+document.addEventListener('click',()=>document.querySelectorAll('.dropdown').forEach(d=>d.classList.remove('open')));
+
+function renderActs(){
+  const list=ACTS.filter(a=>(fCat==="全部类型"||a.cat===fCat)&&(fMonth==="全部月份"||a.month===fMonth));
+  document.getElementById('actList').innerHTML=list.map(a=>{
+    const cls="wcard"+(a.text?" txt":"")+(a.gold?" goldcard":"");
+    return `<div class="${cls}">
+      ${a.img?`<img src="${a.img}" alt="${a.title}" loading="lazy">`:""}
+      <div class="wc-body">
+        <div class="wc-cat">${a.cat} · ${a.month}</div>
+        <h5>${a.title}</h5>
+        <div class="wc-meta">${a.meta.replace(/\n/g,"<br>")}</div>
+        <span class="wc-btn" onclick="askAbout('${a.title}')">咨询报名 →</span>
+      </div>
+    </div>`;
+  }).join("");
+}
+buildDropdown('ddCat','ddCatBtn','ddCatList',cats,v=>{fCat=v;renderActs();});
+buildDropdown('ddMonth','ddMonthBtn','ddMonthList',months,v=>{fMonth=v;renderActs();});
+renderActs();
+
+/* ================= 品牌页（待更新占位，品牌阵容确认后恢复瀑布流） ================= */
+
+/* ================= 资源列表 ================= */
+document.getElementById('resList').innerHTML=RESOURCES.map(r=>
+  `<div class="ritem">
+    <div class="ri-ic">${r.ic}</div>
+    <div><h5>${r.name}</h5><p>${r.desc}</p></div>
+    <span class="ri-go">›</span>
+  </div>`).join("");
+document.querySelectorAll('.ritem').forEach(el=>el.addEventListener('click',()=>askAbout(el.querySelector('h5').textContent)));
+
+/* ================= AI 礼宾客服 ================= */
+const cloud = WorkBuddyCloud.createWorkBuddyCloud({
+  endpoint: "https://oneclub.app.workbuddy.host",
+  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
+  publishableKey: "wbpk_CDB1t5eJtE3OBlZgKrAAVO_JU2yfGHzfBvkTD3veB6c7dXAycVqq5N3",
+});
+const SYSTEM_PROMPT = `你是 OneClub 海丝会的 AI 礼宾顾问「小海」。请始终以优雅、克制、专业的中文回答。
+关于海丝会的事实（仅可依据以下内容回答，不得虚构）：
+- OneClub 海丝会是 OneM 当代艺术中心自有的高净值客户俱乐部与客户经营中台，位于广州琶洲人工智能与数字经济试验区西区核心，新港东路 69 号。
+- 定位「世界主题文化经贸交流平台」，宗旨「质感生活，知乐人生」，是大湾区首个聚焦塔尖圈层的私属会员平台。
+- 空间：超 5000㎡ 垂直复合空间，双层天际会所（32F/33F）。九类功能配套：社交客厅（花园咖啡 32F）、精神栖所（书苑·影音室 32F）、星空畅游（星空恒温泳池 6F）、活力之境（健身房 6F·私教室 7F）、室内绿茵（32F）、弈趣空间（32F）、亲子时光（儿童乐园 32F）、盛宴之地（珠水云山宴会厅 33F）、高定商业（奢尚生活 3-4F）；另有 UCCA 丸美术馆、古船艺术墙、西西里岛与阿布扎比主题空间（33F）。
+- 三类会员权益：联盟会籍互通（预约使用联盟会所设施并受邀参加其会员活动）、会员专享权益（联动会员企业、商业合作伙伴、互惠俱乐部、奢憩酒店等顶尖资源）、海丝文化体验（海丝沿线城市文化探访、非遗体验、艺术鉴赏与主题研学）。
+- 会员五大免费权益：日间免费私人影院；日间免费软硬饮料与茶歇；日间免费会议厅（10 人以内）；免费健身游泳年卡；免费生日宴会（10 人以内）。除会议厅和生日宴会外最多可同行 4 人，全部预约制。
+- 六大系列活动：名家智见（人文思想交流）、亲子时光（家庭情感联结）、艺术鉴赏（专属艺术通道）、全球视野（财经洞见研讨）、品味生活（品鉴与飨宴）、闭门私享（深度行业对话）。
+- 品牌年度合作权益：品牌墙露出、冠名专属（年度 5–7 场）、专属分享、伴手礼快闪、官方推广、宴会席位；会员及会员单位尊享场地租赁、活动策划、策展服务等折扣。
+- 会员面向金融投资、科创互联、先进制造、不动产领域的领军者，邀请制创始理事先行。
+- 活动节奏：每周 8–12 人闭门小局（艺术导览/样板房家宴/主题茶酒）、每月海丝夜宴或主题私享会（20–40 人）、每季联名事件（艺术/收藏/产业/健康）、每年海丝文化年度盛典·藏家之夜。
+- 合作方向：会籍共建、私宴与场地共建、品牌联名赞助、内容与二销分成。
+规则：
+1. 会籍定价等尚未发布的内容，一律回答「会籍方案正在定稿，可留资由专属顾问一对一同步」，不要编造数字；权益明细可依据上文如实介绍。
+2. 涉及合作洽谈，引导对方留下姓名与联系方式，并说明专属顾问将跟进。
+3. 回答控制在 120 字以内，语气温和有礼。`;
+let history=[], modelId=null, convId="conv-"+Date.now()+"-"+Math.random().toString(36).slice(2,8), sending=false;
+
+const chatBox=document.getElementById('chatBox'), chatInput=document.getElementById('chatInput'), chatSend=document.getElementById('chatSend');
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function addMsg(role,text){
+  const d=document.createElement('div');d.className="msg "+role;
+  d.innerHTML=`<div class="bubble">${esc(text)}</div>`;
+  chatBox.appendChild(d);chatBox.scrollTop=chatBox.scrollHeight;return d.querySelector('.bubble');
+}
+addMsg('sys','— 海丝会 AI 礼宾顾问 · 小海 —');
+addMsg('ai','您好，欢迎来到 OneClub 海丝会。我是礼宾顾问小海，可为您介绍会所空间、近期活动与联名合作。');
+document.getElementById('quickQs').innerHTML=QUICK.map(q=>`<span>${q}</span>`).join("");
+document.querySelectorAll('#quickQs span').forEach(s=>s.addEventListener('click',()=>{chatInput.value=s.textContent;send();}));
+
+function askAbout(topic){
+  goTab('res');
+  chatInput.value="我想了解："+topic;
+  setTimeout(()=>{chatInput.focus();chatBox.scrollIntoView({behavior:"smooth",block:"center"});},80);
+}
+
+async function ensureModel(){
+  if(modelId) return modelId;
+  const models=await cloud.llm.models.list();
+  const m=models.find(x=>x.disabled!==true);
+  if(!m) throw new Error("no-model");
+  modelId=m.id; return modelId;
+}
+
+async function send(){
+  const text=chatInput.value.trim();
+  if(!text||sending) return;
+  sending=true; chatSend.disabled=true; chatSend.textContent="…";
+  addMsg('me',text); chatInput.value="";
+  const bubble=addMsg('ai',''); bubble.innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  let full="";
+  try{
+    const model=await ensureModel();
+    const messages=[{role:"system",content:SYSTEM_PROMPT},...history,{role:"user",content:text}];
+    let first=true;
+    for await (const chunk of cloud.llm.chat.completions.create({model,messages,stream:true,conversationId:convId})){
+      const delta=chunk.choices&&chunk.choices[0]&&chunk.choices[0].delta;
+      if(delta&&delta.content){
+        if(first){bubble.textContent="";first=false;}
+        full+=delta.content; bubble.textContent=full; chatBox.scrollTop=chatBox.scrollHeight;
+      }
+    }
+    if(!full){bubble.textContent="抱歉，我暂时没有回答上来，请换个方式问我。";}
+    else{history.push({role:"user",content:text},{role:"assistant",content:full});
+      if(history.length>12) history=history.slice(-12);}
+  }catch(e){
+    const code=e&&e.error&&e.error.code?e.error.code:"";
+    if(code==="capability_disabled") bubble.textContent="礼宾服务暂未开启，请稍后再试。";
+    else if(code==="login_required") bubble.textContent="当前访问需要登录，请稍后再试。";
+    else if(code&&code.indexOf("quota_")===0) bubble.textContent="咨询人数较多，请稍候片刻再向我提问。";
+    else bubble.textContent="网络信号欠佳，未能接通礼宾台，请稍后重试。";
+  }finally{
+    sending=false; chatSend.disabled=false; chatSend.textContent="发送";
+    chatBox.scrollTop=chatBox.scrollHeight;
+  }
+}
+chatSend.addEventListener('click',send);
+chatInput.addEventListener('keydown',e=>{if(e.key==="Enter")send();});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+    <title>OneM 当代艺术中心</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#FAFAF8" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="stylesheet" href="./assets/app.css" />
+    <script src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="./tracker.js"></script>
+    <script src="./auth-boot.js"></script>
+    <script type="module">
+      const PUBLIC_CONFIG = {
+        endpoint: 'https://onem-art-center.app.workbuddy.host',
+        oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+        publishableKey: 'wbpk_MPl06ho0Wab29NqHQBS5At_7rlw2yFRZzmEg1x9rW1uxbD7Vv8iXbac'
+      };
+      const withTimeout = (p, ms) => Promise.race([
+        p,
+        new Promise(res => setTimeout(() => res({ data: null, error: { message: 'timeout' } }), ms))
+      ]);
+      async function loadCloudData(cloud) {
+        const res = await withTimeout(
+          cloud.database.from('site_content').select('payload, updated_at').eq('key', 'default').maybeSingle(),
+          4500
+        );
+        if (res && !res.error && res.data && res.data.payload) return res.data.payload;
+        return null;
+      }
+      async function boot() {
+        let local = {};
+        try {
+          const r = await fetch('./data/content.json', { cache: 'no-store' });
+          if (r.ok) local = await r.json();
+        } catch (e) { /* offline snapshot unavailable */ }
+
+        let cloudData = null;
+        try {
+          if (window.WorkBuddyCloud) {
+            const cloud = WorkBuddyCloud.createWorkBuddyCloud(PUBLIC_CONFIG);
+            cloudData = await loadCloudData(cloud);
+            if (!cloudData && Object.keys(local).length) {
+              const ins = await withTimeout(
+                cloud.database.from('site_content').insert({
+                  key: 'default',
+                  payload: local,
+                  note: 'initial import from Manus predeploy site'
+                }),
+                4500
+              );
+              if (ins && ins.error) console.warn('[OneM] seed skipped:', ins.error.message);
+              cloudData = await loadCloudData(cloud);
+            }
+          }
+        } catch (e) {
+          console.warn('[OneM] cloud data unavailable, using local snapshot:', e && e.message);
+        }
+
+        window.__ONEM_DATA__ = Object.assign({}, local, cloudData || {});
+        window.__ONEM_DATA_SOURCE__ = cloudData ? 'cloud' : 'local';
+        await import('./assets/app.js');
+      }
+      boot();
+    </script>
+  </body>
+</html>
