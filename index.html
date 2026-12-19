@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no,email=no">
+<script>
+/* 版本自检：每次发布后自动强刷一次，绕过微信/客户端对入口 HTML 的缓存 */
+(function(){
+  var BUILD='202612141106-e2aa4127e4';
+  window.__ONEM_BUILD__=BUILD;
+  try{
+    var K='onem_build_seen', SC='5F7GXQFHDX';
+    function check(){
+      fetch('version.txt?sharecode='+SC+'&t='+Date.now(),{cache:'no-store'})
+        .then(function(r){return r.text()})
+        .then(function(v){
+          v=(v||'').trim();
+          if(!v||v===BUILD) return;
+          if(sessionStorage.getItem(K)===v) return;
+          sessionStorage.setItem(K,v);
+          var u=location.href.split('#')[0];
+          u+=(u.indexOf('?')>-1?'&':'?')+'_v='+encodeURIComponent(v);
+          location.replace(u);
+        })['catch'](function(){});
+    }
+    window.__onemCheckVersion=check;
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',check);
+    else check();
+  }catch(e){}
+})();
+</script>
+<script>
+/* 首次加载自愈：资源明确失败时自动重试/重载一次，避免微信内需手动点「重新加载」 */
+(function(){
+  try{
+    document.addEventListener('error',function(e){
+      var t=e.target;
+      if(!t||t.tagName!=='IMG'||t.dataset.retried)return;
+      t.dataset.retried='1';
+      var s=t.getAttribute('src')||'';
+      if(s) t.src=s+(s.indexOf('?')>-1?'&':'?')+'r=1';
+    },true);
+    var K='onem_selfheal';
+    window.addEventListener('load',function(){
+      if(sessionStorage.getItem(K))return;
+      setTimeout(function(){
+        var c=document.querySelector('.cover .poster');
+        var fail=c&&c.complete&&c.naturalWidth===0;
+        var blank=!document.body||document.body.innerText.length<100;
+        if(fail||blank){ sessionStorage.setItem(K,'1'); location.reload(); }
+      },1200);
+    });
+  }catch(e){}
+})();
+</script>
+<title>OneM 当代艺术中心</title>
+<meta name="description" content="世界之最之上｜OneM 艺术高定私邸">
+<meta property="og:type" content="website">
+<meta property="og:title" content="OneM 当代艺术中心">
+<meta property="og:description" content="世界之最之上｜艺术高定私邸">
+<meta property="og:image" content="https://hotstonex72.github.io/onem-smart-note/cover.jpg?v=202612141106-e2aa4127e4">
+<meta property="og:image:width" content="941">
+<meta property="og:image:height" content="1672">
+<style>
+:root{
+  --bg:#FFFFFF; --card:#FCFAF7;
+  --gold:#A87C46; --gold-d:#8A612E; --gold-l:#B98A55;
+  --ink:#2A2621; --ink2:#514A42; --mut:#8C847A;
+  --line:rgba(168,124,70,.30); --hair:rgba(168,124,70,.17);
+  --metal:linear-gradient(135deg,#7A5224 0%,#B98A55 38%,#8A612E 62%,#C6A36B 100%);
+  --serif:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",STSong,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:#EDEAE4;color:var(--ink);font-family:var(--sans);line-height:1.5;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:560px;margin:0 auto;position:relative;
+  background:
+    linear-gradient(115deg,rgba(185,138,85,.06) 0%,transparent 26%,transparent 72%,rgba(185,138,85,.05) 100%),
+    linear-gradient(160deg,#FFFFFF 0%,#FDFBF8 30%,#FFFFFF 62%,#FBF9F5 100%);
+  box-shadow:0 0 60px rgba(60,45,25,.13)}
+img{display:block;width:100%;height:auto}
+
+/* 开场海报：自带完整品牌文字，不叠加任何标题层；底部一道金属光带过渡到白 */
+.cover{position:relative;background:#8E1116}
+.cover .poster{width:100%;height:auto;display:block}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#8A612E,#D8BC8C 30%,#F0E2C8 50%,#D8BC8C 70%,#8A612E)}
+
+/* 引言 */
+.intro{padding:18px 26px 14px;border-bottom:1px solid var(--line)}
+.intro p{font-family:var(--serif);font-size:16px;line-height:1.6;color:var(--ink)}
+.intro .em{background:var(--metal);-webkit-background-clip:text;background-clip:text;
+  color:transparent;font-weight:600}
+
+/* 章节 */
+.act{padding:20px 26px 18px;border-bottom:1px solid var(--line)}
+.act-head{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.act-head .num{font-family:var(--serif);font-size:26px;line-height:1;letter-spacing:.02em;
+  background:var(--metal);-webkit-background-clip:text;background-clip:text;color:transparent}
+.act-head .bar{width:1px;height:16px;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+.act-head .en{font-size:9px;letter-spacing:.3em;color:var(--mut);text-transform:uppercase}
+.act h2{font-family:var(--serif);font-size:22px;line-height:1.35;font-weight:600;
+  letter-spacing:.03em;margin-bottom:6px;color:var(--ink)}
+.act .lead{font-size:11px;letter-spacing:.08em;color:#7A5426;font-weight:600;margin-bottom:9px}
+.pts{border-top:1px solid var(--line);margin-bottom:10px}
+.pt{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--hair)}
+.pt .dot{flex:none;width:5px;height:5px;border-radius:50%;
+  background:linear-gradient(135deg,#C9A46A,#9A6E3A);margin-top:7px}
+.pt p{font-size:13.5px;line-height:1.55;color:var(--ink2)}
+.act .punch{font-family:var(--serif);font-size:15px;color:var(--gold-d);
+  line-height:1.6;padding:2px 0 2px 12px;border-left:2px solid var(--gold);
+  background:linear-gradient(90deg,rgba(185,138,85,.09),rgba(185,138,85,0));
+  margin-bottom:10px}
+
+/* 大图 */
+figure{margin:0 0 8px}
+figure img{width:100%;border:1px solid rgba(168,124,70,.28);
+  box-shadow:0 4px 18px rgba(60,45,25,.08)}
+figcaption{margin-top:4px;font-size:10px;letter-spacing:.08em;color:var(--mut)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;align-items:end}
+.g2 figure{margin:0;display:flex;flex-direction:column;justify-content:flex-end}
+/* 第 03 章双图严格等大 */
+#a3 .g2{align-items:start}
+#a3 .g2 figure img{aspect-ratio:3/4;height:auto;object-fit:cover;display:block}
+#a3 .g2 figcaption{min-height:22px}
+
+/* WELL 铂金认证 · 海报 */
+.cert{position:relative;overflow:hidden;margin-bottom:10px;padding:0;
+  border:1px solid rgba(168,124,70,.5);
+  background:#FCFAF7;
+  box-shadow:0 8px 26px rgba(60,45,25,.10)}
+.cert::before{content:"";position:absolute;width:440px;height:440px;left:50%;top:-215px;
+  transform:translateX(-50%);background:radial-gradient(circle,rgba(168,124,70,.10),transparent 70%)}
+.cert::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,#8A612E,#E8D2AA 30%,#FFF6E6 50%,#E8D2AA 70%,#8A612E)}
+.cert-in{position:relative;z-index:1;padding:22px 8px 20px;text-align:center}
+.cert .eyebrow{font-size:10px;letter-spacing:.16em;font-weight:600;color:#8A612E;margin-bottom:11px;
+  display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.cert .eyebrow::before,.cert .eyebrow::after{content:"";width:20px;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(138,97,46,.65))}
+.cert .eyebrow::after{transform:rotate(180deg)}
+.cert .ttl{font-family:var(--serif);font-size:33px;line-height:1.3;letter-spacing:.06em;font-weight:700;
+  color:#6B4A20;margin-bottom:13px}
+.cert .rule{width:78px;height:1px;margin:0 auto 17px;
+  background:linear-gradient(90deg,transparent,#B98A55,transparent)}
+.cert .logos{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:17px}
+.cert .seal{aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 38%,#FFFFFF,#F5F0E6);
+  border:1px solid rgba(168,124,70,.55);
+  box-shadow:0 5px 14px rgba(60,45,25,.14),inset 0 0 0 4px rgba(185,138,85,.14)}
+.cert .seal img{width:88%;height:88%;object-fit:contain;display:block}
+.cert .grid{position:relative;display:grid;grid-template-columns:repeat(2,1fr);
+  border-top:1px solid rgba(168,124,70,.42);border-bottom:1px solid rgba(168,124,70,.42)}
+.cert .ci{display:flex;align-items:center;gap:3px;padding:7px 0;white-space:nowrap;
+  border-right:1px solid rgba(168,124,70,.28)}
+.cert .ci:nth-child(2n){border-right:none}
+.cert .ci:nth-child(-n+8){border-bottom:1px solid rgba(168,124,70,.28)}
+.cert .ci img{width:28px;height:28px;object-fit:contain;display:block;margin:0;flex:none}
+.cert .ci-txt{display:flex;align-items:baseline;gap:2px;white-space:nowrap}
+.cert .ci b{font-weight:500;font-size:16px;letter-spacing:.01em;line-height:1.2;color:#2A2621}
+.cert .ci i{font-style:normal;font-weight:700;font-family:"Helvetica Neue",Arial,-apple-system,sans-serif;font-size:11.5px;letter-spacing:0;line-height:1.2;
+  color:#6B5B47}
+.cert .ci:nth-child(6){gap:2px}
+.cert .ci:nth-child(6) img{width:24px;height:24px}
+.cert .ci:nth-child(6) b{font-size:15px}
+.cert .ci:nth-child(6) i{font-size:9.5px;letter-spacing:-.01em}
+.cert .grid::before,.cert .grid::after{content:"";position:absolute;left:50%;width:6px;height:6px;
+  transform:translateX(-50%) rotate(45deg);background:#A87C46;border:1px solid rgba(252,250,247,.9)}
+.cert .grid::before{top:-4px}
+.cert .grid::after{bottom:-4px}
+
+/* 图文卡：图与所说明的文字紧邻 */
+.pcards{display:grid;gap:6px;margin-bottom:10px}
+.pcard{display:flex;gap:10px;padding:8px;
+  background:linear-gradient(135deg,#FFFFFF,#F8F5F0);
+  border:1px solid rgba(168,124,70,.28);
+  box-shadow:0 2px 12px rgba(60,45,25,.05)}
+.pcard img{width:76px;height:76px;object-fit:cover;flex:none;
+  border:1px solid rgba(168,124,70,.22)}
+.pcard-b{flex:1;min-width:0}
+.pcard .tag{font-size:9px;letter-spacing:.16em;color:var(--mut);margin-bottom:3px}
+.pcard .t{font-family:var(--serif);font-size:13.5px;color:var(--gold-d);
+  line-height:1.4;margin-bottom:3px}
+.pcard .d{font-size:11px;line-height:1.55;color:var(--ink2)}
+
+/* 收尾 */
+.finale{padding:30px 26px 34px;text-align:center;background:
+  radial-gradient(ellipse at 50% 0%,rgba(185,138,85,.16),transparent 62%),
+  linear-gradient(180deg,#FBF9F5,#FFFFFF)}
+.finale .q{font-family:var(--serif);font-size:21px;line-height:1.6;color:var(--ink);letter-spacing:.04em}
+.finale .q2{margin-top:10px;font-family:var(--serif);font-size:15px;color:var(--gold-d);letter-spacing:.06em}
+.finale .line{width:60px;height:2px;background:var(--metal);margin:16px auto}
+.finale .s{font-size:11px;letter-spacing:.28em;color:var(--gold-d)}
+
+/* 08 高定空间 */
+.hc-pair{padding:10px 0 2px;border-top:1px solid var(--hair)}
+.hc-pair:first-of-type{border-top:none;padding-top:2px}
+.hc-pair figure{margin-bottom:6px}
+.hc-pair figcaption{font-size:10.5px;letter-spacing:.06em;color:var(--gold-d)}
+
+/* 吉尼斯世界纪录 · 徽章叠于画面左侧 */
+.guinness{position:relative;margin:0 0 4px}
+.guinness .gphoto{width:100%;height:auto;display:block;
+  border:1px solid rgba(168,124,70,.28);box-shadow:0 4px 18px rgba(60,45,25,.08)}
+.guinness .gseal{position:absolute;left:5%;top:50%;transform:translateY(-50%);
+  width:23%;height:auto;display:block;
+  filter:drop-shadow(0 0 2px rgba(255,255,255,.92)) drop-shadow(0 4px 14px rgba(0,0,0,.38))}
+.gcap{margin-bottom:8px;font-size:10px;letter-spacing:.08em;color:var(--mut)}
+
+/* 收尾 · 项目二维码（两码缩至半幅居中，文案用文本保证清晰） */
+.qrend{padding:22px 0 0;border-top:1px solid var(--hair);background:#FFFFFF}
+.qrend .qrow{width:50%;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qrend figure{margin:0;min-width:0}
+.qrend .qrow img{width:100%;height:auto;display:block;background:#FFFFFF;aspect-ratio:1/1}
+.qrend figcaption{margin-top:8px;text-align:center;white-space:nowrap;
+  font-size:9.5px;line-height:1.4;letter-spacing:.01em;color:#4A443C}
+.qrend .qbar{display:block;width:100%;height:auto;margin-top:20px;aspect-ratio:1400/217}
+
+/* 尾部 · 联系电话录入 */
+.contact{padding:22px 18px 30px;border-top:1px solid var(--line);
+  background:linear-gradient(180deg,#FFFDFA,#FBF8F3)}
+.contact .ce{text-align:center;font-size:10px;letter-spacing:.22em;font-weight:600;color:var(--gold-d)}
+.contact h3{margin:8px 0 6px;text-align:center;font-family:var(--serif);
+  font-size:20px;font-weight:600;line-height:1.35;color:var(--ink)}
+.contact .cd{margin-bottom:16px;text-align:center;font-size:11.5px;line-height:1.75;color:var(--mut)}
+.contact .cd .cd2{display:block;color:var(--gold-d);font-weight:600;letter-spacing:.05em}
+.contact .crow{display:flex;gap:8px}
+.contact input{flex:1;min-width:0;height:42px;padding:0 12px;outline:none;
+  font-family:var(--sans);font-size:14px;color:var(--ink);
+  background:#FFF;border:1px solid var(--line);border-radius:2px}
+.contact input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,124,70,.12)}
+.contact input::placeholder{color:#B4ACA2;font-size:12.5px}
+.contact button{width:88px;height:42px;border:0;border-radius:2px;cursor:pointer;
+  background:var(--metal);color:#FFF9EE;font-family:var(--sans);
+  font-size:13px;font-weight:600;letter-spacing:.08em;
+  box-shadow:0 3px 10px rgba(122,82,36,.18)}
+.contact button:disabled{opacity:.6;cursor:default}
+.contact .msg{margin-top:10px;min-height:16px;text-align:center;font-size:11px;color:var(--gold-d)}
+.contact .msg.err{color:#B4432F}
+.contact .privnote{margin-top:14px;text-align:center;font-size:9.5px;line-height:1.6;color:#A79E92;letter-spacing:.02em}
+/* 提交成功状态 */
+.contact .csucc[hidden]{display:none}
+.contact .csucc{margin-top:2px;padding:22px 16px 20px;text-align:center;
+  background:linear-gradient(160deg,#FFFFFF,#FCF8F1);
+  border:1px solid var(--line);border-radius:3px;
+  box-shadow:0 6px 20px rgba(122,82,36,.08),inset 0 1px 0 rgba(255,255,255,.9)}
+.csucc .tick{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;
+  background:var(--metal);display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(122,82,36,.24),inset 0 1px 0 rgba(255,255,255,.45)}
+.csucc .tick svg{width:26px;height:26px;display:block}
+.csucc .st{font-family:var(--serif);font-size:19px;font-weight:600;letter-spacing:.08em;color:var(--ink)}
+.csucc .se{margin-top:4px;font-size:10px;letter-spacing:.18em;font-weight:600;color:var(--gold-d)}
+.csucc .ss{margin-top:10px;font-size:11.5px;line-height:1.8;color:var(--mut)}
+.csucc .sline{width:46px;height:1px;margin:14px auto 0;background:var(--metal)}
+.contact .csucc .again{margin-top:12px;padding:4px 10px;width:auto;height:auto;border:0;
+  background:none;box-shadow:none;white-space:nowrap;cursor:pointer;
+  font-family:var(--sans);font-size:11px;font-weight:400;letter-spacing:0;color:var(--gold-d);
+  text-decoration:underline;text-underline-offset:3px}
+@keyframes csIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.contact .csucc:not([hidden]){animation:csIn .45s ease-out both}
+
+/* 07 章尾 · 视频号窗口（通栏撑满） */
+.sph{margin:16px -26px -18px;background:#17120D;position:relative;overflow:hidden}
+.sph .frame{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.sph .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.sph .frame::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.28),transparent 30%,transparent 58%,rgba(0,0,0,.62))}
+.sph .top{position:absolute;left:14px;top:12px;z-index:3;color:#FFF9EE;font-size:10px;
+  letter-spacing:.18em;text-shadow:0 1px 6px rgba(0,0,0,.75)}
+.sph .top b{margin-left:8px;font-size:9px;font-weight:500;letter-spacing:.2em;color:#D8BC8C}
+.sph .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;
+  width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,249,238,.65);
+  background:rgba(20,14,8,.32);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 6px 24px rgba(0,0,0,.4)}
+.sph .play svg{width:21px;height:21px;margin-left:3px;display:block}
+.sph .bot{position:absolute;left:14px;right:14px;bottom:12px;z-index:3;display:flex;
+  justify-content:space-between;align-items:center;color:#FFF9EE;font-size:10px;
+  letter-spacing:.06em;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.sph .bar{position:absolute;left:0;right:0;bottom:0;height:3px;z-index:3;background:rgba(255,255,255,.22)}
+.sph .bar i{display:block;width:0;height:100%;background:linear-gradient(90deg,#B98A55,#E8D9BE)}
+.sph .cap{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;
+  background:linear-gradient(90deg,#1E1710,#3A2A18 50%,#1E1710);color:#E8D9BE;
+  font-family:var(--serif);font-size:11.5px;letter-spacing:.1em}
+.sph .cap b{font-family:var(--sans);font-size:9px;font-weight:600;letter-spacing:.24em;color:#C6A36B}
+.sph .tip[hidden]{display:none}
+.sph .tip{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+  padding:24px;text-align:center;background:rgba(23,18,13,.9);color:#F0E2C8;
+  font-size:12px;line-height:1.8;letter-spacing:.05em}
+
+/* 09/10 海丝会 · 功能配套与权益服务 */
+.fac-grid{display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:10px}
+.fac-grid .fg{padding:8px 3px;text-align:center;border-right:1px solid var(--line);
+  border-bottom:1px solid var(--line);background:linear-gradient(135deg,#FFFFFF,#FAF6F0)}
+.fac-grid .fg b{display:block;font-family:var(--serif);font-size:13px;font-weight:600;
+  color:var(--gold-d);line-height:1.3;letter-spacing:.01em}
+.fac-grid .fg i{display:block;font-style:normal;font-size:7px;letter-spacing:.04em;
+  color:var(--mut);line-height:1.35;margin-top:2px;font-family:"Helvetica Neue",Arial,sans-serif}
+.fac-grid .fg em{display:block;font-style:normal;font-size:9px;line-height:1.35;
+  color:var(--ink2);margin-top:3px;min-height:12px}
+.subhead{display:flex;align-items:center;gap:8px;margin:12px 0 8px;
+  font-size:10px;letter-spacing:.16em;font-weight:600;color:var(--gold-d)}
+.subhead::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.subhead span{font-size:8px;letter-spacing:.12em;color:var(--mut);font-weight:400}
+.tour figcaption{font-size:9.5px;letter-spacing:.04em;color:var(--gold-d)}
+.tour .g2{gap:6px}
+.priv{border-top:1px solid var(--line);margin-bottom:10px}
+.priv .row{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--hair)}
+.priv .row .n{flex:none;width:20px;font-family:var(--serif);font-size:15px;
+  color:var(--gold);line-height:1.25}
+.priv .row .b{flex:1;min-width:0}
+.priv .row .t{font-family:var(--serif);font-size:13.5px;color:var(--gold-d);
+  line-height:1.4;margin-bottom:2px}
+.priv .row .d{font-size:11px;line-height:1.5;color:var(--ink2)}
+.free{display:grid;gap:5px;margin-bottom:8px}
+.free .fi{display:flex;align-items:center;gap:8px;padding:6px 9px;
+  background:linear-gradient(135deg,#FFFFFF,#F8F5F0);
+  border:1px solid rgba(168,124,70,.28);border-left:2px solid var(--gold)}
+.free .fi b{font-family:var(--serif);font-size:12px;color:var(--gold-d);flex:none}
+.free .fi span{font-size:12px;line-height:1.4;color:var(--ink2)}
+.note{font-size:10px;line-height:1.6;color:var(--mut);margin-bottom:10px;
+  padding-left:8px;border-left:1px solid var(--hair)}
+.evt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:10px}
+.evt-grid.two{grid-template-columns:repeat(2,1fr)}
+.evt-grid .eg{padding:7px 4px;text-align:center;border:1px solid var(--hair);background:#FFFDFA}
+.evt-grid .eg b{display:block;font-family:var(--serif);font-size:12.5px;font-weight:600;
+  color:var(--gold-d);line-height:1.35}
+.evt-grid .eg i{display:block;font-style:normal;font-size:9px;line-height:1.45;
+  color:var(--mut);margin-top:3px}
+.tagline{font-family:var(--serif);font-size:14px;color:var(--gold-d);line-height:1.6;
+  padding:8px 10px;background:linear-gradient(90deg,rgba(185,138,85,.10),rgba(185,138,85,0));
+  border-left:2px solid var(--gold);margin-bottom:10px}
+
+/* 空间巡礼：统一画幅，图片整齐无高低差 */
+.tour .g2 figure img{aspect-ratio:4/3;object-fit:cover;height:auto}
+.tour .g2 figcaption{min-height:24px}
+/* 五大全球特权 */
+.priv5 .tag{letter-spacing:.08em}
+/* 章内分区 */
+.act-divider{height:1px;margin:18px 0 14px;opacity:.55;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="cover">
+  <img src="assets/i03.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="poster_opening" class="poster">
+</div>
+
+<div class="intro">
+  <p>一户一高定，<span class="em">塔尖生活终极之选。</span></p>
+</div>
+
+<section class="act" id="a1">
+  <div class="act-head"><span class="num">01</span><span class="bar"></span><span class="en">The Name</span></div>
+  <h2>世界之最之上，<br>更上一层楼</h2>
+  <div class="lead">珠江之舞旋转红梯</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>One More：世界之最之上，更进一步</p></div>
+    <div class="pt"><span class="dot"></span><p>先记住名字，再认识这座塔</p></div>
+    <div class="pt"><span class="dot"></span><p>名字即身份，开篇先定调</p></div>
+  </div>
+  <div class="punch">不是又一座豪宅，是一次「更进一步」的自我要求。</div>
+  <div class="guinness">
+    <img class="gseal" src="assets/i04.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="GUINNESS WORLD RECORDS 吉尼斯世界纪录">
+    <img class="gphoto" src="assets/i05.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="珠江之舞旋转红梯" loading="lazy" decoding="async">
+  </div>
+  <div class="gcap">珠江之舞旋转红梯，斩获吉尼斯世界记录</div>
+</section>
+<section class="act" id="a2">
+  <div class="act-head"><span class="num">02</span><span class="bar"></span><span class="en">The Location</span></div>
+  <h2>门户之地，<br>广州面向世界的窗口</h2>
+  <div class="lead">广州的未来</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>珠江畔 · 三江交汇的门户区位</p></div>
+    <div class="pt"><span class="dot"></span><p>数字总部集聚，与世界做邻居</p></div>
+    <div class="pt"><span class="dot"></span><p>地段的由来，就是身份的由来</p></div>
+  </div>
+  <div class="punch">世界级的琶洲，最年轻的中国福布斯 CBD。</div>
+  <figure><img src="assets/i06.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="skyline" loading="lazy" decoding="async"><figcaption>广州的未来</figcaption></figure>
+  <div class="g2">
+    <figure><img src="assets/i07.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="pazhou_plan" loading="lazy" decoding="async"><figcaption>世界级的琶洲</figcaption></figure>
+    <figure><img src="assets/i08.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="pazhou_night" loading="lazy" decoding="async"><figcaption>琶洲夜景</figcaption></figure>
+  </div>
+</section>
+<section class="act" id="a3">
+  <div class="act-head"><span class="num">03</span><span class="bar"></span><span class="en">The Pearl River Dance</span></div>
+  <h2>把一条江的流动，<br>跳成一座塔的身姿</h2>
+  <div class="lead">建筑的艺术</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>设计理念「珠江之舞」，源于江水流转</p></div>
+    <div class="pt"><span class="dot"></span><p>塔身曲线流动，一栋楼只有一个轮廓</p></div>
+    <div class="pt"><span class="dot"></span><p>建筑即地标，未进楼先见身份</p></div>
+  </div>
+  <div class="g2">
+    <figure><img src="assets/i09.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="tower_angle" loading="lazy" decoding="async"><figcaption>建筑的艺术</figcaption></figure>
+    <figure><img src="assets/i10.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="m3_redwall" loading="lazy" decoding="async"><figcaption>塔身曲面</figcaption></figure>
+  </div>
+  <div class="pcards">
+    <div class="pcard"><img src="assets/i11.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="m4_night" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">设计的初心</div>
+      <div class="t">不浓妆艳抹，也不惊扰一帘安眠</div>
+      <div class="d">对城市不制造光污染，对业主不做光骚扰。灯光为居住而设，不为表演而设。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i12.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="landscape" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">景观的设计</div>
+      <div class="t">一平米八千块，种下的不只是绿化</div>
+      <div class="d">景观造价 8000 元/平，立体绿化体系从地面长到空中。园林不是配套，是这栋楼的性格。</div>
+    </div></div>
+  </div>
+  <div class="cert">
+    <div class="cert-in">
+      <div class="eyebrow">WELL CERTIFIED · PLATINUM</div>
+      <div class="ttl">WELL 铂金级认证</div>
+      <div class="rule"></div>
+      <div class="logos">
+        <div class="seal"><img src="assets/i14.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="WELL 健康建筑标准" loading="lazy" decoding="async"></div>
+        <div class="seal"><img src="assets/i15.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="WELL 铂金级认证" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="grid"><div class="ci"><img src="assets/i16.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="AIR" loading="lazy" decoding="async"><div class="ci-txt"><b>空气</b><i>AIR</i></div></div><div class="ci"><img src="assets/i17.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="WATER" loading="lazy" decoding="async"><div class="ci-txt"><b>水</b><i>WATER</i></div></div><div class="ci"><img src="assets/i18.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="NOURISHMENT" loading="lazy" decoding="async"><div class="ci-txt"><b>营养</b><i>NOURISHMENT</i></div></div><div class="ci"><img src="assets/i19.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="LIGHT" loading="lazy" decoding="async"><div class="ci-txt"><b>光</b><i>LIGHT</i></div></div><div class="ci"><img src="assets/i20.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="MOVEMENT" loading="lazy" decoding="async"><div class="ci-txt"><b>运动</b><i>MOVEMENT</i></div></div><div class="ci"><img src="assets/i21.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="THERMAL COMFORT" loading="lazy" decoding="async"><div class="ci-txt"><b>热舒适</b><i>THERMAL COMFORT</i></div></div><div class="ci"><img src="assets/i22.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="SOUND" loading="lazy" decoding="async"><div class="ci-txt"><b>声环境</b><i>SOUND</i></div></div><div class="ci"><img src="assets/i23.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="MATERIALS" loading="lazy" decoding="async"><div class="ci-txt"><b>材料</b><i>MATERIALS</i></div></div><div class="ci"><img src="assets/i24.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="MIND" loading="lazy" decoding="async"><div class="ci-txt"><b>精神</b><i>MIND</i></div></div><div class="ci"><img src="assets/i25.png?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="COMMUNITY" loading="lazy" decoding="async"><div class="ci-txt"><b>社区</b><i>COMMUNITY</i></div></div></div>
+    </div>
+  </div>
+</section>
+<section class="act" id="a4">
+  <div class="act-head"><span class="num">04</span><span class="bar"></span><span class="en">The Museum</span></div>
+  <h2>不是借画来展览，<br>而是为豪宅私藏一座美术馆</h2>
+  <div class="lead">中国最好的美术馆</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>中国最好的美术馆，就在楼下</p></div>
+    <div class="pt"><span class="dot"></span><p>一景一城，文化各有来处</p></div>
+    <div class="pt"><span class="dot"></span><p>艺术是日常，不是活动</p></div>
+  </div>
+  <div class="punch">艺术不必被邀请，它本来就住在楼下。</div>
+  <figure><img src="assets/i26.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="museum_gold" loading="lazy" decoding="async"><figcaption>中国最好的美术馆</figcaption></figure>
+</section>
+<section class="act" id="a5">
+  <div class="act-head"><span class="num">05</span><span class="bar"></span><span class="en">The Standard</span></div>
+  <h2>宁可延期启用，<br>不降交付标准</h2>
+  <div class="lead">不计成本的偏执</div>
+  <div class="pcards">
+    <div class="pcard"><img src="assets/i27.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="garage_neon" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">艺术车库</div>
+      <div class="t">建好的车库，推倒重来</div>
+      <div class="d">已建成，再花九个月推倒重建。宁可延期启用，不降交付标准；尊重，从下车那一刻开始。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i28.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="m8_mall" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">Mall 的故事</div>
+      <div class="t">我们不招商，我们选邻居</div>
+      <div class="d">高端客流，有客流不嘈杂、不混乱；不合适的整层租客，宁可空置也拒绝。为这栋楼定制生活配套，不做包租公。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i29.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="m9_office" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">艺术办公</div>
+      <div class="t">总部就在这里，服务没有终点</div>
+      <div class="d">总部自持驻场，不是卖完即走的项目；艺术办公，把美术馆的气质带进商务；业主永远找得到发展商。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i30.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="club_arch" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">唯一无贷款</div>
+      <div class="t">全广州在售项目，唯一没有贷款的房子</div>
+      <div class="d">零贷款开发，无资金风险。行业出险频发，确定性本身就是奢侈；安全感，是塔尖生活的底色。</div>
+    </div></div>
+  </div>
+  
+</section>
+<section class="act" id="a6">
+  <div class="act-head"><span class="num">06</span><span class="bar"></span><span class="en">The Club On Top</span></div>
+  <h2>别人把会所放进地下室，<br>我们把会所放上顶层</h2>
+  <div class="lead">塔尖生活标准</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>不是地下室，不是避难层，是顶层</p></div>
+    <div class="pt"><span class="dot"></span><p>牺牲整层利润，打造顶级会所</p></div>
+    <div class="pt"><span class="dot"></span><p>为塔尖生活，定一个标准</p></div>
+  </div>
+  <div class="pcards">
+    <div class="pcard"><img src="assets/i31.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="pool" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">健身</div>
+      <div class="t">私教独占一层，泳池与最好的酒店同款</div>
+      <div class="d">全广州唯一：私教独立成层；泳池恒温设备，与全广州最好泳池的酒店同款。健身不是配套，是标准。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i32.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="m12_club" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">会所</div>
+      <div class="t">别人把会所放进地下室，我们把会所放上顶层</div>
+      <div class="d">不是地下室，不是避难层，是顶层；牺牲整层利润，打造顶级会所；为塔尖生活，定一个标准。</div>
+    </div></div>
+  </div>
+  <figure><img src="assets/i33.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="venice" loading="lazy" decoding="async"><figcaption>OneClub 海丝会 · 威尼斯会客大厅</figcaption></figure>
+</section>
+<section class="act" id="a9">
+  <div class="act-head"><span class="num">07</span><span class="bar"></span><span class="en">The OneClub</span></div>
+  <h2>质感生活，<br>知乐人生</h2>
+  <div class="lead">OneClub 海丝会 · 功能配套与权益服务</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>造价过亿，顶级手笔；双层天际空间 32F / 33F</p></div>
+    <div class="pt"><span class="dot"></span><p>坐享广州天际核心视野</p></div>
+    <div class="pt"><span class="dot"></span><p>把全球先进的生活理念与海丝文化融入其中，为您打造私属的家的延伸</p></div>
+  </div>
+  <div class="subhead">九类功能配套 <span>CLUB FACILITIES</span></div>
+  <div class="fac-grid">
+    <div class="fg"><b>社交客厅</b><i>SOCIAL LOUNGE</i><em>花园咖啡 · 32F</em></div>
+    <div class="fg"><b>精神栖所</b><i>SPIRITUAL RETREAT</i><em>书苑 · 影音室 32F</em></div>
+    <div class="fg"><b>星空畅游</b><i>STARRY SWIM</i><em>星空恒温泳池 6F</em></div>
+    <div class="fg"><b>活力之境</b><i>VITALITY ZONE</i><em>健身房 6F · 私教室 7F</em></div>
+    <div class="fg"><b>室内绿茵</b><i>INDOOR GREEN</i><em>&nbsp;</em></div>
+    <div class="fg"><b>弈趣空间</b><i>GAMES ROOM</i><em>32F</em></div>
+    <div class="fg"><b>亲子时光</b><i>FAMILY TIME</i><em>儿童乐园 32F</em></div>
+    <div class="fg"><b>盛宴之地</b><i>BANQUET HALL</i><em>云山珠水 33F</em></div>
+    <div class="fg"><b>高定商业</b><i>BESPOKE LIFESTYLE</i><em>奢尚生活 3-4F</em></div>
+  </div>
+  <figure><img src="assets/i34.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="星空恒温泳池" loading="lazy" decoding="async"><figcaption>星空恒温泳池 · 池底以定制马赛克瓷砖拼接出星图纹样</figcaption></figure>
+  <div class="subhead">空间巡礼 <span>CLUB TOUR</span></div>
+  <div class="tour">
+    <div class="g2">
+      <figure><img src="assets/i35.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="花园咖啡 · 红酒房" loading="lazy" decoding="async"><figcaption>花园咖啡 · 红酒房 32F</figcaption></figure>
+      <figure><img src="assets/i36.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="书苑 · 茶室" loading="lazy" decoding="async"><figcaption>书苑 · 茶室 32F</figcaption></figure>
+    </div>
+    <div class="g2">
+      <figure><img src="assets/i37.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="影音室" loading="lazy" decoding="async"><figcaption>影音室 · 7.4.2 声道 32F</figcaption></figure>
+      <figure><img src="assets/i38.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="儿童乐园" loading="lazy" decoding="async"><figcaption>儿童乐园 32F</figcaption></figure>
+    </div>
+    <div class="g2">
+      <figure><img src="assets/i39.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="弈趣空间" loading="lazy" decoding="async"><figcaption>弈趣空间 32F</figcaption></figure>
+      <figure><img src="assets/i40.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="云山珠水" loading="lazy" decoding="async"><figcaption>云山珠水 33F</figcaption></figure>
+    </div>
+    <div class="g2">
+      <figure><img src="assets/i41.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="西西里岛" loading="lazy" decoding="async"><figcaption>西西里岛 33F</figcaption></figure>
+      <figure><img src="assets/i42.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="阿布扎比" loading="lazy" decoding="async"><figcaption>阿布扎比 33F</figcaption></figure>
+    </div>
+  </div>
+  <div class="act-divider"></div>
+  <div class="subhead">三类会员权益 <span>MEMBERSHIP</span></div>
+  <div class="priv">
+    <div class="row"><div class="n">01</div><div class="b">
+      <div class="t">联盟会籍互通</div>
+      <div class="d">提前预约使用联盟会所设施，并受邀参加联盟会所的会员活动。</div></div></div>
+    <div class="row"><div class="n">02</div><div class="b">
+      <div class="t">会员专享权益</div>
+      <div class="d">联动会员企业、商业合作伙伴、互惠俱乐部、奢憩酒店等领域顶尖资源。</div></div></div>
+    <div class="row"><div class="n">03</div><div class="b">
+      <div class="t">海丝文化体验</div>
+      <div class="d">海丝沿线城市文化探访、非遗体验、艺术鉴赏与主题研学。</div></div></div>
+  </div>
+  <div class="subhead">会员五大免费权益 <span>COMPLIMENTARY</span></div>
+  <div class="free">
+    <div class="fi"><b>01</b><span>日间免费享用私人影院</span></div>
+    <div class="fi"><b>02</b><span>日间免费享用各种软硬饮料、茶歇等</span></div>
+    <div class="fi"><b>03</b><span>日间免费享用会议厅（10 人以内）</span></div>
+    <div class="fi"><b>04</b><span>免费享用健身游泳年卡</span></div>
+    <div class="fi"><b>05</b><span>免费享用生日宴会（10 人以内）</span></div>
+  </div>
+  <div class="note">注：除免费享用会议厅和生日宴会外，以上免费特权会员最多可同行 4 人；所有会员免费权益为保证服务质素全部实行预约制。具体活动排期与预约方式，可咨询海丝会礼宾部。</div>
+  <div class="subhead">会员全球五大特权 <span>GLOBAL PRIVILEGES</span></div>
+  
+  <div class="pcards priv5">
+    <div class="pcard"><img src="assets/i43.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="全球教育特权" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">全球教育特权 · GLOBAL EDUCATION</div>
+      <div class="t">为两代人，同一个坐标，从容远行</div>
+      <div class="d">二代传承 · 全球名校｜一代成长 · 全球研学</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i44.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="全球资产特权" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">全球资产特权 · GLOBAL ASSET</div>
+      <div class="t">与世界级资本，平等对话</div>
+      <div class="d">全球顶级机构 VIP 服务 · 专属服务优势</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i45.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="全球医疗特权" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">全球医疗特权 · GLOBAL HEALTHCARE</div>
+      <div class="t">在远方，亦有值得托付的诊室</div>
+      <div class="d">为什么没有人告诉我，看病也可以选择全世界？</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i46.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="全球消费特权" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">全球消费特权 · GLOBAL LIFESTYLE</div>
+      <div class="t">艺术与美，向相知者敞开</div>
+      <div class="d">UCCA 全球艺术之旅 · 顶级赛事 VIP｜高奢品牌定制 &amp; 极致旅行</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i47.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="全球身份特权" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">全球身份特权 · GLOBAL IDENTITY</div>
+      <div class="t">无需介绍，亦被相认</div>
+      <div class="d">顶级俱乐部互认机制 · 全球精英人脉网络</div>
+    </div></div>
+  </div>
+  <div class="subhead">六大系列活动 <span>SIGNATURE EVENTS</span></div>
+  <div class="evt-grid">
+    <div class="eg"><b>名家智见</b><i>人文思想交流</i></div>
+    <div class="eg"><b>亲子时光</b><i>家庭情感联结</i></div>
+    <div class="eg"><b>艺术鉴赏</b><i>专属艺术通道</i></div>
+    <div class="eg"><b>全球视野</b><i>财经洞见研讨</i></div>
+    <div class="eg"><b>品味生活</b><i>品鉴与飨宴</i></div>
+    <div class="eg"><b>闭门私享</b><i>深度行业对话</i></div>
+  </div>
+  <div class="pts" style="margin-bottom:0">
+    
+    <div class="pt"><span class="dot"></span><p>大湾区首个聚焦塔尖圈层人士交流的私属会员平台，仅对甄选会员开放</p></div>
+    <div class="pt"><span class="dot"></span><p>会员荟聚金融投资、科创互联、先进制造、不动产等领域的行业领军者</p></div>
+  </div>
+  <div class="sph" id="sph">
+    <div class="frame">
+      <img src="assets/i48.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="一场精致邂逅背后 · OneM当代艺术中心视频号" loading="lazy" decoding="async">
+      <div class="top">ONE M · 视频号<b>FINDER VIDEO</b></div>
+      <button class="play" id="sphPlay" type="button" aria-label="播放视频">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M6 3.5 20 12 6 20.5Z" fill="#FFF9EE"/></svg>
+      </button>
+      <div class="bot"><span>OneM当代艺术中心</span><span>点击播放 · 微信视频号</span></div>
+      <div class="bar"><i></i></div>
+      <div class="tip" id="sphTip" hidden>请在微信中打开本页<br>点击播放即可观看视频号内容</div>
+    </div>
+    <div class="cap"><span>一场精致邂逅背后</span><b>ONEM CHANNELS</b></div>
+  </div>
+</section>
+<section class="act" id="a7">
+  <div class="act-head"><span class="num">08</span><span class="bar"></span><span class="en">The Residence</span></div>
+  <h2>电梯认识<br>每一位主人</h2>
+  <div class="lead">高定艺术私邸</div>
+  <div class="pts">
+    <div class="pt"><span class="dot"></span><p>电梯高配：1 梯 1 户 · 2 梯 2 户 · 2 梯 3 户</p></div>
+    <div class="pt"><span class="dot"></span><p>奢牌私定：国际奢牌基因，融入户内每一处</p></div>
+    <div class="pt"><span class="dot"></span><p>时间镌刻：三年打磨，慢工出细活</p></div>
+  </div>
+  <div class="pcards">
+    <div class="pcard"><img src="assets/i49.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="residence_gold" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">高定艺术私邸</div>
+      <div class="t">奢牌私定，融入户内每一处</div>
+      <div class="d">电梯高配：1 梯 1 户 · 2 梯 2 户 · 2 梯 3 户；三年打磨，慢工出细活。</div>
+    </div></div>
+    <div class="pcard"><img src="assets/i50.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="residence_table" loading="lazy" decoding="async"><div class="pcard-b">
+      <div class="tag">现房交付</div>
+      <div class="t">我们不说交标，我们说所见即所得</div>
+      <div class="d">现房装修交付，样板即交付标准；没有交付缩水，看到的每一处都带走；定制化装修：户型 × 风格，一户一高定。</div>
+    </div></div>
+  </div>
+</section>
+<section class="act" id="a8">
+  <div class="act-head"><span class="num">09</span><span class="bar"></span><span class="en">The Haute Couture Space</span></div>
+  <h2>高定空间</h2>
+  <div class="lead">四款高定意境</div>
+  <div class="hc-pair">
+    <figure><img src="assets/i51.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="橙迹漫游 ORANGE" loading="lazy" decoding="async"><figcaption>橙迹漫游 ORANGE</figcaption></figure>
+    <figure><img src="assets/i52.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="H 座 建面约 438㎡" loading="lazy" decoding="async"><figcaption>H 座 · 建面约 438㎡</figcaption></figure>
+  </div>
+  <div class="hc-pair">
+    <figure><img src="assets/i53.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="黑白缪颂 BLACK & WHITE" loading="lazy" decoding="async"><figcaption>黑白缪颂 BLACK &amp; WHITE</figcaption></figure>
+    <figure><img src="assets/i54.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="C 座 建面约 290㎡" loading="lazy" decoding="async"><figcaption>C 座 · 建面约 290㎡</figcaption></figure>
+  </div>
+  <div class="hc-pair">
+    <figure><img src="assets/i55.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="旅行诗学 TRAVEL POETICS" loading="lazy" decoding="async"><figcaption>旅行诗学 TRAVEL POETICS</figcaption></figure>
+    <figure><img src="assets/i56.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="L 座 建面约 260㎡" loading="lazy" decoding="async"><figcaption>L 座 · 建面约 260㎡</figcaption></figure>
+  </div>
+  <div class="hc-pair">
+    <figure><img src="assets/i57.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="花境叙事 FLOWER REALM" loading="lazy" decoding="async"><figcaption>花境叙事 FLOWER REALM</figcaption></figure>
+    <figure><img src="assets/i58.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="D 座 建面约 220㎡" loading="lazy" decoding="async"><figcaption>D 座 · 建面约 220㎡</figcaption></figure>
+  </div>
+</section>
+
+<div class="finale">
+  <div class="q">不是借几幅画来展览，<br>而是为豪宅私藏一座美术馆</div>
+  <div class="q2">塔尖生活的终点，是一次审美选择</div>
+  <div class="line"></div>
+  <div class="s">世 界 之 最 之 上</div>
+</div>
+
+<div class="contact" id="contact">
+  <div class="ce">APPOINTMENT · 预约品鉴</div>
+  <h3>欢迎预约</h3>
+  <div class="cd">留下您的联系方式，专属顾问将与您联系<span class="cd2">邀您莅临 OneClub · 海丝会</span></div>
+  <div class="crow" id="crow">
+    <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="请输入手机号码" aria-label="手机号码">
+    <button id="submit" type="button">提交预约</button>
+  </div>
+  <div class="msg" id="msg"></div>
+  <div class="csucc" id="csucc" hidden role="status" aria-live="polite">
+    <div class="tick"><svg viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5 13.5 10.5 19 21 7.5" stroke="#FFF9EE" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="st">预约提交成功</div>
+    <div class="se">APPOINTMENT CONFIRMED</div>
+    <div class="ss">已收到您的联系方式<br>专属顾问将尽快与您联系，邀您莅临 OneClub · 海丝会</div>
+    <div class="sline"></div>
+    <button type="button" class="again" id="again">再登记一个号码</button>
+  </div>
+  <div class="privnote">访问数据仅用于内容优化，不采集身份信息；您填写的手机号仅用于预约回电</div>
+</div>
+
+<div class="qrend">
+  <div class="qrow">
+    <figure><img src="assets/i59.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="欢迎关注 OneM 当代艺术中心" decoding="async"><figcaption>欢迎关注 OneM 当代艺术中心</figcaption></figure>
+    <figure><img src="assets/i60.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="更多精彩世界之最之上" decoding="async"><figcaption>更多精彩世界之最之上</figcaption></figure>
+  </div>
+  <img class="qbar" src="assets/i61.jpg?sharecode=5F7GXQFHDX&v=202612141106-e2aa4127e4" alt="OneM 世界之最之上" decoding="async">
+</div>
+</div>
+<script>var WorkBuddyCloud=(()=>{var ie=Object.defineProperty;var _t=Object.getOwnPropertyDescriptor;var Tt=Object.getOwnPropertyNames;var Ot=Object.prototype.hasOwnProperty;var a=(r,e)=>ie(r,"name",{value:e,configurable:!0});var At=(r,e)=>{for(var t in e)ie(r,t,{get:e[t],enumerable:!0})},Rt=(r,e,t,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let n of Tt(e))!Ot.call(r,n)&&n!==t&&ie(r,n,{get:()=>e[n],enumerable:!(s=_t(e,n))||s.enumerable});return r};var $t=r=>Rt(ie({},"__esModule",{value:!0}),r);var nr={};At(nr,{AuthModule:()=>D,CLOUD_MODULE_PATHS:()=>R,CLOUD_PATH_PREFIX:()=>j,CloudOpenAIError:()=>x,CloudStoragePathError:()=>w,DEFAULT_SIGNED_URL_TTL_SECONDS:()=>ge,LlmModule:()=>M,MAX_SIGNED_URL_TTL_SECONDS:()=>ye,PUBLISHABLE_KEY_HEADER:()=>be,RUNTIME_STORAGE_BUCKET:()=>W,WorkBuddyCloudClient:()=>se,WorkBuddyCloudConfigError:()=>T,WorkBuddyDatabaseModule:()=>J,WorkBuddyStorageBucket:()=>H,WorkBuddyStorageDownload:()=>te,WorkBuddyStorageModule:()=>re,anonymousTokenProvider:()=>oe,createMemoryStorage:()=>ke,createWorkBuddyCloud:()=>vt,getModelCapability:()=>Oe,getModelDisplayName:()=>Te,shouldClearCredentials:()=>Pt});var T=class extends Error{static{a(this,"WorkBuddyCloudConfigError")}constructor(e){super(e),this.name="WorkBuddyCloudConfigError"}};var Ut=/^wbpk_/;function Le(r,e){if(typeof r!="string"||r.trim()==="")throw new T(`${e} is required and must be a non-empty string.`);let t=r.trim(),s;try{s=new URL(t)}catch{throw new T(`${e} must be an absolute URL, received: ${t}`)}if(s.protocol!=="https:"&&s.protocol!=="http:")throw new T(`${e} must use http(s), received protocol: ${s.protocol}`);return t.replace(/\/+$/,"")}a(Le,"normalizeHttpUrl");function It(r){if(r!=null&&r!=="")return Le(r,"endpoint");let e=globalThis.location?.origin;if(typeof e!="string"||e==="")throw new T("endpoint is required outside browsers (no location.origin to fall back to).");return e.replace(/\/+$/,"")}a(It,"resolveEndpoint");function Ct(r){if(typeof r!="string"||r.trim()==="")throw new T("publishableKey is required and must be a non-empty string.");let e=r.trim();if(!Ut.test(e))throw new T('publishableKey must start with "wbpk_".');return e}a(Ct,"normalizePublishableKey");function Lt(r){if(r)return r;if(typeof globalThis.fetch!="function")throw new T("Global fetch is unavailable in this runtime; pass options.fetch explicitly.");return globalThis.fetch.bind(globalThis)}a(Lt,"resolveFetch");function je(r){if(!r||typeof r!="object")throw new T("createWorkBuddyCloud requires publishableKey.");return Object.freeze({endpoint:It(r.endpoint),oauthRelayBaseUrl:r.oauthRelayBaseUrl?Le(r.oauthRelayBaseUrl,"oauthRelayBaseUrl"):"",publishableKey:Ct(r.publishableKey),fetch:Lt(r.fetch)})}a(je,"resolveRuntimeConfig");var be="x-wb-webapp-access-key";function we(r,e){return async(t,s)=>{let n=new Headers(s?.headers);if(n.set(be,r.publishableKey),!n.has("Authorization")){let i=await e();i&&n.set("Authorization",`Bearer ${i}`)}return r.fetch(t,{...s,headers:n})}}a(we,"createCloudFetch");var oe=a(()=>Promise.resolve(void 0),"anonymousTokenProvider");var j="/.cloud",R=Object.freeze({auth:`${j}/auth`,database:`${j}/database/rest`,storage:`${j}/storage`,llm:`${j}/llm`});var jt="workbuddy-cloud.pkce.workbuddy.",Bt="workbuddy-cloud.pkce-done.workbuddy.";function Be(r){let e="";for(let t of r)e+=String.fromCharCode(t);return btoa(e).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}a(Be,"base64UrlEncode");function De(){let r=globalThis.crypto;return typeof r?.getRandomValues=="function"&&typeof r?.subtle?.digest=="function"&&typeof globalThis.btoa=="function"}a(De,"hasWebCrypto");function Ne(){let r=new Uint8Array(32);return globalThis.crypto.getRandomValues(r),Be(r)}a(Ne,"createCodeVerifier");async function Me(r){let e=new TextEncoder().encode(r),t=await globalThis.crypto.subtle.digest("SHA-256",e);return Be(new Uint8Array(t))}a(Me,"computeS256Challenge");var ae=class{static{a(this,"WorkBuddyPkceStore")}verifierKey;consumedKey;constructor(e){this.verifierKey=jt+e,this.consumedKey=Bt+e}usable(){let e=this.storage();if(!e)return!1;try{let t=`${this.verifierKey}.probe`;return e.setItem(t,"1"),e.removeItem(t),!0}catch{return!1}}saveVerifier(e){try{let t=this.storage();return t?(t.setItem(this.verifierKey,e),t.removeItem(this.consumedKey),!0):!1}catch{return!1}}readVerifier(){try{return this.storage()?.getItem(this.verifierKey)??null}catch{return null}}clearVerifier(){try{this.storage()?.removeItem(this.verifierKey)}catch{}}markConsumed(e){try{this.storage()?.setItem(this.consumedKey,e)}catch{}}isConsumed(e){try{return!!e&&this.storage()?.getItem(this.consumedKey)===e}catch{return!1}}storage(){try{return globalThis.sessionStorage??null}catch{return null}}};var b={signUp:"/v1/signup",signIn:"/v1/signin",signInWithProvider:"/v1/signin/with/provider",token:"/v1/token",loginWechat:"/v1/login-wechat",loginWechatWeb:"/v1/login-wechat-web",loginWorkBuddy:"/v1/login-workbuddy",loginWorkBuddyMiniProgram:"/v1/login-workbuddy-miniprogram",signOut:"/v1/user/signout",userMe:"/v1/user/me",verification:"/v1/verification",verificationVerify:"/v1/verification/verify",resetPassword:"/v1/reset",sudo:"/v1/user/sudo",userPassword:"/v1/user/password"};function Se(r,e){let t=r??{},s=typeof t.access_token=="string"?t.access_token:"";if(!s)throw Mt("response has no access_token");let n=typeof t.refresh_token=="string"?t.refresh_token:"",i=typeof t.expires_in=="number"?t.expires_in:0;return{accessToken:s,refreshToken:n,expiresAt:e+i*1e3,user:Dt(t)}}a(Se,"parseSession");function Dt(r){let e=r.is_anonymous===!0;return{id:typeof r.sub=="string"?r.sub:"",name:O(r.name),avatarUrl:O(r.avatar_url),isAnonymous:e,raw:r}}a(Dt,"userFromSessionPayload");function Fe(r){let e=r??{},t=typeof e.sub=="string"?e.sub:typeof e.uid=="string"?e.uid:"",s=e.user_metadata??{};return{id:t,email:O(e.email)??O(s.email),phone:O(e.phone_number)??O(e.phone),name:O(e.name),avatarUrl:O(e.avatar_url),isAnonymous:e.is_anonymous===!0||e.scope==="anonymous",raw:e}}a(Fe,"parseUser");function O(r){return typeof r=="string"&&r!==""?r:void 0}a(O,"pickString");function qe(r,e){let t=e??{},s=typeof t.error=="string"?t.error:void 0,n=O(t.error_description)??O(t.message)??O(t.msg)??`HTTP ${r}`;return{kind:Nt(r,s),message:n,status:r,code:s,cause:e}}a(qe,"normalizeHttpError");function Nt(r,e){if(e==="invalid_grant")return"unauthenticated";switch(r){case 400:return"invalid-request";case 401:return"unauthenticated";case 403:return"permission-denied";case 404:return"not-found";case 429:return"rate-limited";case 501:return"unimplemented";case 503:return"backend-unavailable";default:return r>=500?"backend-unavailable":"unknown"}}a(Nt,"errorKind");function K(r){return{kind:"network",message:`request failed before a response was received: ${r instanceof Error?r.message:String(r)}`,status:0,cause:r}}a(K,"normalizeNetworkError");function Mt(r){let e=new Error(`workbuddy-cloud auth: ${r}`);return e.kind="unknown",e.status=0,e}a(Mt,"sessionShapeError");var ce=class{static{a(this,"SessionManager")}store;refresh;emit;isCredentialsRejected;now;inflight=null;signOutEpoch=0;lastFailure=null;constructor(e){this.store=e.store,this.refresh=e.refresh,this.emit=e.emit,this.isCredentialsRejected=e.isCredentialsRejected,this.now=e.now??Date.now}peek(){return this.store.read()}async ensure(){let e=this.store.read();return e?this.isExpiring(e)?e.refreshToken?this.refreshOnce(e):this.abandon():e:null}async forceRefresh(){let e=this.store.read();return e?.refreshToken?this.refreshOnce(e,{ignoreCooldown:!0}):null}commitSignIn(e){return this.lastFailure=null,this.store.write(e),this.emit("SIGNED_IN",e),e}commitUserUpdate(e){return this.store.write(e),this.emit("USER_UPDATED",e),e}clear(){this.signOutEpoch+=1,this.lastFailure=null,this.inflight=null,this.store.clear(),this.emit("SIGNED_OUT",null)}isExpiring(e){return typeof e.expiresAt!="number"?!0:e.expiresAt-this.now()<9e4}refreshOnce(e,t={}){if(this.inflight)return this.inflight;if(!t.ignoreCooldown&&this.inCooldown(e.refreshToken))return Promise.resolve(null);let s=this.doRefresh(e).finally(()=>{this.inflight=null});return this.inflight=s,s}inCooldown(e){let t=this.lastFailure;return t!==null&&t.token===e&&this.now()-t.at<6e4}async doRefresh(e){let t=this.signOutEpoch,s=e.refreshToken,n;try{n=await this.refresh(s)}catch(o){return this.onRefreshFailed(s,o)}if(this.signOutEpoch!==t)return this.store.clear(),null;let i=this.store.read();return i&&i.refreshToken!==s?i:(this.lastFailure=null,this.store.write(n),this.emit("TOKEN_REFRESHED",n),n)}onRefreshFailed(e,t){return this.isCredentialsRejected(t)?this.abandon():(this.lastFailure={token:e,at:this.now()},null)}abandon(){return this.store.clear(),this.lastFailure=null,this.emit("SIGNED_OUT",null),null}};var Ft="workbuddy-cloud.session.";function ke(){let r=new Map;return{getItem:a(e=>r.get(e)??null,"getItem"),setItem:a((e,t)=>{r.set(e,t)},"setItem"),removeItem:a(e=>{r.delete(e)},"removeItem")}}a(ke,"createMemoryStorage");function We(r){if(r)return r;try{let e="__workbuddy_probe__";return globalThis.localStorage.setItem(e,"1"),globalThis.localStorage.removeItem(e),globalThis.localStorage}catch{return ke()}}a(We,"resolveStorage");var ue=class{static{a(this,"SessionStore")}storage;key;constructor(e,t){this.storage=e,this.key=Ft+t}read(){let e;try{e=this.storage.getItem(this.key)}catch{return null}if(!e)return null;try{let t=JSON.parse(e);return qt(t)?t:this.discard()}catch{return this.discard()}}write(e){try{this.storage.setItem(this.key,JSON.stringify(e))}catch{}}clear(){try{this.storage.removeItem(this.key)}catch{}}discard(){return this.clear(),null}};function qt(r){if(!r||typeof r!="object")return!1;let e=r;return typeof e.accessToken=="string"&&e.accessToken!==""&&typeof e.refreshToken=="string"&&typeof e.expiresAt=="number"&&!!e.user&&typeof e.user=="object"}a(qt,"isStoredSession");function B(r,e){let t=r.email??"",s=r.phone??"";return!!t==!!s?{data:null,error:{kind:"invalid-request",message:`${e} requires exactly one of email or phone`,status:0}}:{data:t?{kind:"email",value:t,username:t}:{kind:"phone",value:s,username:Wt(s)},error:null}}a(B,"resolveAuthIdentifier");function Wt(r){let t=r.replace(/\D/g,"");return t.startsWith("0086")?t=t.slice(4):t.startsWith("86")&&t.length===13&&(t=t.slice(2)),/^1\d{10}$/.test(t)?`+86 ${t}`:r}a(Wt,"normalizePhone");var He="wx907c65e5e107ddcf",Ht="subpackages/secondary/oauth-authorize/index";var de=class{static{a(this,"WorkBuddyMiniProgramAuth")}storage;platform;exchange;key;starting;exchanges=new Map;constructor(e,t,s,n){this.storage=t,this.platform=s,this.exchange=n,this.key=`workbuddy-cloud.miniprogram-workbuddy.${e}`}async signIn(e){if(this.starting)return this.starting;let t=this.start(e);this.starting=t;try{return await t}finally{this.starting=void 0}}async start(e){if(typeof e?.redirectPath!="string"||!e.redirectPath.trim())return P("invalid_request","WorkBuddy login requires redirectPath");let t=this.platform.applicationId;if(typeof t!="string"||!t.trim())return P("invalid_request","WorkBuddy login requires publicConfig.workBuddyOAuthClientId");try{let s=this.platform.getEnvVersion?.(),n=await this.platform.createState(),i={state:n,appId:He,expiresAt:Date.now()+6e5},o=JSON.stringify(i);if(this.storage.setItem(this.key,o),this.storage.getItem(this.key)!==o)return P("storage_unavailable","Could not persist WorkBuddy login; sign in again");let c=await this.platform.navigate({appId:He,path:`${Ht}?client_id=${encodeURIComponent(t)}&redirect_uri=${encodeURIComponent(e.redirectPath)}&state=${encodeURIComponent(n)}`+(s?`&envVersion=${s}`:""),envVersion:"release"});return c.error&&this.storage.removeItem(this.key),c}catch(s){return P("miniprogram_login_failed",xe(s))}}async handleCallback(e){let t=e?.referrerInfo,s=Ke(t?.extraData);if(!s||!s.code&&!s.error)return{data:null,error:null};let n=typeof s.state=="string"?this.exchanges.get(s.state):void 0;if(n)return t?.appId===n.appId?n.task:P("invalid_request","WorkBuddy callback does not match the login source");let i;try{i=this.readPending()}catch(c){return P("storage_unavailable",xe(c))}if(!i)return{data:null,error:null};if(typeof s.state!="string"||!s.state)return P("invalid_request","WorkBuddy callback requires state");if(t?.appId!==i.appId||s.state!==i.state)return P("invalid_request","WorkBuddy callback does not match the login source or state");if(!(typeof s.code=="string"&&s.code)&&!(typeof s.error=="string"&&s.error))return P("invalid_request","WorkBuddy callback has no authorization code");if(!s.error&&(typeof s.redirect_uri!="string"||!s.redirect_uri.trim()))return P("invalid_request","WorkBuddy callback requires redirect_uri");try{if(this.storage.removeItem(this.key),this.storage.getItem(this.key)!==null)return P("storage_unavailable","Could not consume WorkBuddy login; sign in again")}catch(c){return P("storage_unavailable",xe(c))}if(i.expiresAt<=Date.now())return P("invalid_grant","WorkBuddy login expired; sign in again","unauthenticated");if(s.error)return P(String(s.error),typeof s.error_description=="string"?s.error_description:"WorkBuddy authorization was not completed","permission-denied");let o=this.exchange({code:s.code,state:i.state,shortlink:s.redirect_uri});this.exchanges.set(i.state,{appId:i.appId,task:o});try{return await o}finally{this.exchanges.delete(i.state)}}readPending(){let e=this.storage.getItem(this.key);if(!e)return null;let t=Ke(JSON.parse(e));if(!t||typeof t.state!="string"||typeof t.appId!="string"||typeof t.expiresAt!="number")throw new Error("Invalid saved WorkBuddy login; sign in again");return t}};function Ke(r){return r!==null&&typeof r=="object"&&!Array.isArray(r)?r:null}a(Ke,"record");function P(r,e,t="invalid-request"){return{data:null,error:{kind:t,code:r,message:e,status:0}}}a(P,"failure");function xe(r){return r instanceof Error?r.message:String(r)}a(xe,"describe");var Ge=200;function Je(r,e){let t=Array.from(r);return t.length<=e?r:`${t.slice(0,e).join("")}\u2026`}a(Je,"truncateMessage");function Ee(r){let e=r.get("error");if(!e)return null;let t=r.get("error_description"),s=t?`oauth provider rejected the request: ${e}: ${t}`:`oauth provider rejected the request: ${e}`;return Je(s,Ge)}a(Ee,"oauthProviderRejectMessage");var D=class{static{a(this,"AuthModule")}fetch;baseUrl;sessions;storage;oauthRelayBaseUrl;workBuddyPkce;workBuddyMiniProgram;workBuddyExchanges=new Map;listeners=new Map;nextListenerId=1;constructor(e,t,s={}){this.fetch=t,this.baseUrl=`${e.endpoint}${R.auth}`,this.oauthRelayBaseUrl=e.oauthRelayBaseUrl,this.storage=We(s.storage),this.workBuddyPkce=new ae(e.publishableKey),this.sessions=new ce({store:new ue(this.storage,e.publishableKey),refresh:a(n=>this.exchangeRefreshHandle(n),"refresh"),emit:a((n,i)=>this.notify(n,i),"emit"),isCredentialsRejected:a(n=>le(n)&&Ve(n),"isCredentialsRejected")}),s.workBuddyMiniProgram&&(this.workBuddyMiniProgram=new de(e.publishableKey,this.storage,s.workBuddyMiniProgram,n=>this.postForSession(b.loginWorkBuddyMiniProgram,n)))}async getAccessToken(){return(await this.sessions.ensure())?.accessToken}async signInWithWorkBuddyMiniProgram(e){return this.workBuddyMiniProgram?this.workBuddyMiniProgram.signIn(e):h({kind:"unimplemented",status:0,message:"Use createMiniProgramWorkBuddyCloud for WorkBuddy mini program login"})}async handleWorkBuddyMiniProgramCallback(e){return this.workBuddyMiniProgram?this.workBuddyMiniProgram.handleCallback(e):h({kind:"unimplemented",status:0,message:"Use createMiniProgramWorkBuddyCloud for WorkBuddy mini program login"})}async signInWithPassword(e){if(!e.password)return h(p("signInWithPassword requires a password"));let t=B(e,"signInWithPassword");return t.error?h(t.error):this.postForSession(b.signIn,{username:t.data.username,password:e.password})}async signInWithWechat(e,t){return e?t?this.postForSession(b.loginWechat,{code:e,appid:t}):h(p("signInWithWechat requires appid")):h(p("signInWithWechat requires code"))}async signUp(e){let t=B(e,"signUp");if(t.error)return h(t.error);if(!e.verificationToken)return h(p("signUp requires a verificationToken; run sendOtp + verifyOtp first (the provider rejects username+password-only signup)"));let s={verification_token:e.verificationToken};return t.data.kind==="phone"?s.phone_number=t.data.username:s.email=t.data.username,e.password&&(s.password=e.password),this.postForSession(b.signUp,s)}async sendOtp(e){let t=B(e,"sendOtp");if(t.error)return h(t.error);let s={};t.data.kind==="phone"?(s.phone_number=t.data.username,s.target="ANY"):(s.email=t.data.username,s.usage="email",e.emailRedirectTo&&(s.email_redirect_to=e.emailRedirectTo));let n=await this.request(b.verification,{method:"POST",body:s});if(n.error)return h(n.error);let i=n.data??{},o=typeof i.verification_id=="string"?i.verification_id:"";return o?S({verificationId:o,isExistingUser:i.is_user===!0}):h(p("provider returned no verification_id"))}async signInWithOtp(e){let t=B(e,"signInWithOtp");if(t.error)return h(t.error);let s=await this.sendOtp(e);if(s.error)return h(s.error);let{verificationId:n,isExistingUser:i}=s.data,o=t.data.kind==="phone"?{phone:t.data.username}:{email:t.data.username};return S({verificationId:n,isExistingUser:i,isUser:i,verify:a(({token:c,password:u})=>this.verifyOtp({verificationId:n,token:c,...o,isExistingUser:i,password:u}),"verify")})}async verifyOtp(e){let t=B(e,"verifyOtp");if(t.error)return h(t.error);if(!e.verificationId||!e.token)return h(p("verifyOtp requires verificationId and token"));let s=await this.request(b.verificationVerify,{method:"POST",body:{verification_id:e.verificationId,verification_code:e.token}});if(s.error)return h(s.error);let n=s.data??{},i=typeof n.verification_token=="string"?n.verification_token:"";if(!i)return h(p("provider returned no verification_token"));if(e.isExistingUser)return this.postForSession(b.signIn,{username:t.data.username,verification_token:i});let o=t.data.kind==="phone"?{phone:t.data.value,password:e.password}:{email:t.data.value,password:e.password};return this.signUp({...o,verificationToken:i})}async signInWithOAuth(e){if(!this.oauthRelayBaseUrl)return h(p("signInWithOAuth requires oauthRelayBaseUrl"));if(e.provider!=="google"&&e.provider!=="wechat"&&e.provider!=="workbuddy")return h(p("\u5F53\u524D SDK \u4E0D\u652F\u6301\u8BE5\u767B\u5F55\u65B9\u5F0F\uFF0C\u8BF7\u68C0\u67E5 SDK \u7248\u672C\u4E0E\u767B\u5F55\u914D\u7F6E\u3002"));let t=e.redirectTo??zt();return t?this.startRelayOAuth(e,t):h(p("signInWithOAuth requires redirectTo outside a browser environment"))}parseCallbackQuery(e){try{let t=/^https?:\/\//i.test(e)?new URL(e).search:e;return S(new URLSearchParams(t))}catch{return h(p("oauth callback URL is invalid"))}}async handleOAuthCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=Ee(s);if(n)return h({kind:"unauthenticated",message:n,status:0});let i=s.get("code");if(!i)return S(null);let o=s.get("state")??"";if(!o)return h(p("oauth callback requires state"));let c=s.get("provider_id");if(c!=="custom-oauth")return h(p("oauth callback requires provider_id=custom-oauth"));let u={provider_id:c,provider_code:i,state:o,provider_params:{state:o}};return this.postForSession(b.signInWithProvider,u)}async handleWechatWebCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=Ee(s);if(n)return h({kind:"unauthenticated",message:n,status:0});let i=s.get("code");if(!i)return S(null);let o=s.get("state")??"";if(!o)return h(p("oauth callback requires state"));let c=s.get("provider");return c&&c!=="wechat"?h(p("wechat callback requires provider=wechat")):s.get("provider_id")==="custom-oauth"?h(p("wechat callback must not use provider_id=custom-oauth")):this.postForSession(b.loginWechatWeb,{code:i,state:o})}async handleWorkBuddyCallback(e){let t=this.parseCallbackQuery(e??ve());if(t.error||!t.data)return h(t.error??p("oauth callback URL is invalid"));let s=t.data,n=s.get("provider");if(n&&n!=="workbuddy")return S(null);let i=Ee(s);if(i)return this.workBuddyPkce.clearVerifier(),h({kind:"unauthenticated",message:i,status:0});let o=s.get("code");if(!o)return S(null);let c=s.get("state")??"";if(!c)return h(p("workbuddy callback requires state"));if(s.get("provider_id")==="custom-oauth")return h(p("workbuddy callback must not use provider_id=custom-oauth"));if(this.workBuddyPkce.isConsumed(c))return S(null);let u=this.workBuddyExchanges.get(c);if(u)return u;let d=this.workBuddyPkce.readVerifier();if(!d)return h(p("workbuddy callback has no local PKCE verifier; sign in again in this tab"));this.workBuddyPkce.clearVerifier();let l=this.exchangeWorkBuddyCode(o,c,d);this.workBuddyExchanges.set(c,l);try{return await l}finally{this.workBuddyExchanges.delete(c)}}async exchangeWorkBuddyCode(e,t,s){let n=await this.postForSession(b.loginWorkBuddy,{code:e,state:t,code_verifier:s});return n.data&&this.workBuddyPkce.markConsumed(t),n}async resetPasswordForEmail(e){if(!e)return h(p("resetPasswordForEmail requires email"));let t=await this.request(b.verification,{method:"POST",body:{email:e,usage:"PASSWORD_RESET",target:"USER"}});if(t.error)return h(t.error);let s=t.data??{},n=typeof s.verification_id=="string"?s.verification_id:"";return n?S({updateUser:a(async({nonce:i,password:o})=>{let c=await this.request(b.verificationVerify,{method:"POST",body:{verification_id:n,verification_code:i}});if(c.error)return h(c.error);let u=c.data??{},d=typeof u.verification_token=="string"?u.verification_token:"";if(!d)return h(p("provider returned no verification_token"));let l=await this.request(b.resetPassword,{method:"POST",body:{email:e,new_password:o,verification_token:d}});if(l.error)return h(l.error);let f=await this.signInWithPassword({email:e,password:o});return f.error||this.notify("PASSWORD_RECOVERY",f.data),f},"updateUser")}):h(p("provider returned no verification_id"))}async resetPasswordForOld(e){let t=await this.getAccessToken();if(!t)return h({kind:"unauthenticated",message:"no active session",status:0});let s=await this.request(b.sudo,{method:"POST",token:t,body:{password:e.oldPassword}});if(s.error)return h(s.error);let n=s.data??{},i=typeof n.sudo_token=="string"?n.sudo_token:"";if(!i)return h(p("provider returned no sudo_token"));let o=await this.request(b.userPassword,{method:"PATCH",token:t,body:{sudo_token:i,new_password:e.newPassword}});if(o.error)return h(o.error);let c=await this.getSession();return c.data?(this.notify("USER_UPDATED",c.data),S(c.data)):h(c.error??{kind:"unauthenticated",message:"no active session",status:0})}async getSession(){try{return S(await this.sessions.ensure())}catch(e){return h(le(e)?e:K(e))}}async refreshSession(){try{return S(await this.sessions.forceRefresh())}catch(e){return h(le(e)?e:K(e))}}async getUser(){let e=await this.getAccessToken();if(!e)return h({kind:"unauthenticated",message:"no active session",status:0});let t=await this.request(b.userMe,{method:"GET",token:e});return t.error?(Ve(t.error)&&this.sessions.clear(),h(t.error)):S(Fe(t.data))}async signOut(){let e=this.sessions.peek();return e?.accessToken&&await this.request(b.signOut,{method:"POST",body:{},token:e.accessToken}),this.sessions.clear(),S(null)}onAuthStateChange(e){let t=this.nextListenerId++;return this.listeners.set(t,e),ze(e,"INITIAL_SESSION",this.sessions.peek()),()=>{this.listeners.delete(t)}}async startRelayOAuth(e,t){let s;try{s=new URL(t)}catch{return h(p("signInWithOAuth requires an absolute redirectTo URL"))}let n=new URL(`${this.oauthRelayBaseUrl}/authorize`);if(n.searchParams.set("provider",e.provider),n.searchParams.set("callback_url",s.toString()),e.provider==="workbuddy"){let i=await this.createWorkBuddyProof();if(i.error||!i.data)return h(i.error??p("signInWithOAuth could not create PKCE"));n.searchParams.set("code_challenge",i.data),n.searchParams.set("code_challenge_method","S256")}return S({url:n.toString()})}async createWorkBuddyProof(){if(!De())return h(p("workbuddy sign-in requires WebCrypto; it is unavailable in this runtime (an insecure http:// origin disables it \u2014 serve the app over https)"));if(!this.workBuddyPkce.usable())return h(p("workbuddy sign-in requires sessionStorage to keep the PKCE verifier across the redirect; it is unavailable in this runtime"));let e,t;try{e=Ne(),t=await Me(e)}catch(s){return h(p(`workbuddy sign-in could not create a PKCE proof: ${Kt(s)}`))}return this.workBuddyPkce.saveVerifier(e)?S(t):h(p("workbuddy sign-in could not persist the PKCE verifier"))}async exchangeRefreshHandle(e){let t=await this.request(b.token,{method:"POST",body:{grant_type:"refresh_token",refresh_token:e}});if(t.error)throw t.error;return Se(t.data,Date.now())}async postForSession(e,t,s={}){let n=await this.request(e,{method:"POST",body:t,headers:s.headers});if(n.error)return h(n.error);try{return S(this.sessions.commitSignIn(Se(n.data,Date.now())))}catch(i){return h(le(i)?i:K(i))}}async request(e,t){let s={...t.headers};t.body!==void 0&&(s["Content-Type"]="application/json"),t.token&&(s.Authorization=`Bearer ${t.token}`);let n;try{n=await this.fetch(this.baseUrl+e,{method:t.method,headers:s,body:t.body===void 0?void 0:JSON.stringify(t.body)})}catch(o){return h(K(o))}let i=await Vt(n);return n.ok?S(i):h(qe(n.status,i))}notify(e,t){for(let s of this.listeners.values())ze(s,e,t)}};function S(r){return{data:r,error:null}}a(S,"ok");function h(r){return{data:null,error:r}}a(h,"fail");function p(r){return{kind:"invalid-request",message:r,status:0}}a(p,"badRequest");function Kt(r){return Je(r instanceof Error?r.message:String(r),Ge)}a(Kt,"describeError");function le(r){return!!r&&typeof r=="object"&&typeof r.kind=="string"}a(le,"isCloudError");function Ve(r){return r.kind==="unauthenticated"||r.code==="invalid_grant"}a(Ve,"rejectedCredentials");async function Vt(r){let e=await r.text();if(!e)return null;try{return JSON.parse(e)}catch{return{message:e}}}a(Vt,"readBody");function ze(r,e,t){try{r(e,t)}catch{}}a(ze,"safeInvoke");function zt(){let r=globalThis.location;return r?r.origin+r.pathname:""}a(zt,"currentPageUrl");function ve(){return globalThis.location?.search??""}a(ve,"currentPageSearch");var Pe=a(r=>Math.min(1e3*2**r,3e4),"getRetryDelay"),Ye=[520,503],_e=["GET","HEAD","OPTIONS"];var I=class extends Error{static{a(this,"PostgrestError")}details;hint;code;constructor(e){super(e.message),this.name="PostgrestError",this.details=e.details,this.hint=e.hint,this.code=e.code}toJSON(){return{name:this.name,message:this.message,details:this.details,hint:this.hint,code:this.code}}};function Xe(r,e){return new Promise(t=>{if(e?.aborted){t();return}let s=setTimeout(()=>{e?.removeEventListener("abort",n),t()},r);function n(){clearTimeout(s),t()}a(n,"onAbort"),e?.addEventListener("abort",n)})}a(Xe,"sleep");function Gt(r,e,t,s){return!(!s||t>=3||!_e.includes(r)||!Ye.includes(e))}a(Gt,"shouldRetry");var V=class{static{a(this,"PostgrestBuilder")}method;url;headers;schema;body;shouldThrowOnError=!1;signal;fetch;isMaybeSingle;shouldStripNulls;urlLengthLimit;retryEnabled=!0;constructor(e){this.method=e.method,this.url=e.url,this.headers=new Headers(e.headers),this.schema=e.schema,this.body=e.body,this.shouldThrowOnError=e.shouldThrowOnError??!1,this.signal=e.signal,this.isMaybeSingle=e.isMaybeSingle??!1,this.shouldStripNulls=e.shouldStripNulls??!1,this.urlLengthLimit=e.urlLengthLimit??8e3,this.retryEnabled=e.retry??!0,e.fetch?this.fetch=e.fetch:this.fetch=fetch}throwOnError(){return this.shouldThrowOnError=!0,this}stripNulls(){if(this.headers.get("Accept")==="text/csv")throw new Error("stripNulls() cannot be used with csv()");return this.shouldStripNulls=!0,this}setHeader(e,t){return this.headers=new Headers(this.headers),this.headers.set(e,t),this}retry(e){return this.retryEnabled=e,this}then(e,t){if(this.schema===void 0||(["GET","HEAD"].includes(this.method)?this.headers.set("Accept-Profile",this.schema):this.headers.set("Content-Profile",this.schema)),this.method!=="GET"&&this.method!=="HEAD"&&this.headers.set("Content-Type","application/json"),this.shouldStripNulls){let o=this.headers.get("Accept");o==="application/vnd.pgrst.object+json"?this.headers.set("Accept","application/vnd.pgrst.object+json;nulls=stripped"):(!o||o==="application/json")&&this.headers.set("Accept","application/vnd.pgrst.array+json;nulls=stripped")}let s=this.fetch,i=a(async()=>{let o=0;for(;;){let c={};this.headers.forEach((d,l)=>{c[l]=d}),o>0&&(c["X-Retry-Count"]=String(o));let u;try{u=await s(this.url.toString(),{method:this.method,headers:c,body:JSON.stringify(this.body,(d,l)=>typeof l=="bigint"?l.toString():l),signal:this.signal})}catch(d){if(d?.name==="AbortError"||d?.code==="ABORT_ERR"||!_e.includes(this.method))throw d;if(this.retryEnabled&&o<3){let l=Pe(o);o++,await Xe(l,this.signal);continue}throw d}if(Gt(this.method,u.status,o,this.retryEnabled)){let d=u.headers?.get("Retry-After")??null,l=d!==null?Math.max(0,parseInt(d,10)||0)*1e3:Pe(o);await u.text(),o++,await Xe(l,this.signal);continue}return await this.processResponse(u)}},"executeWithRetry")();return this.shouldThrowOnError||(i=i.catch(o=>{let c="",u="",d="",l=o?.cause;if(l){let g=l?.message??"",y=l?.code??"";c=`${o?.name??"FetchError"}: ${o?.message}`,c+=`
+
+Caused by: ${l?.name??"Error"}: ${g}`,y&&(c+=` (${y})`),l?.stack&&(c+=`
+${l.stack}`)}else c=o?.stack??"";let f=this.url.toString().length;return o?.name==="AbortError"||o?.code==="ABORT_ERR"?(d="",u="Request was aborted (timeout or manual cancellation)",f>this.urlLengthLimit&&(u+=`. Note: Your request URL is ${f} characters, which may exceed server limits. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [many IDs])), consider using an RPC function to pass values server-side.`)):(l?.name==="HeadersOverflowError"||l?.code==="UND_ERR_HEADERS_OVERFLOW")&&(d="",u="HTTP headers exceeded server limits (typically 16KB)",f>this.urlLengthLimit&&(u+=`. Your request URL is ${f} characters. If selecting many fields, consider using views. If filtering with large arrays (e.g., .in('id', [200+ IDs])), consider using an RPC function instead.`)),{success:!1,error:{message:`${o?.name??"FetchError"}: ${o?.message}`,details:c,hint:u,code:d},data:null,count:null,status:0,statusText:""}})),i.then(e,t)}async processResponse(e){let t=null,s=null,n=null,i=e.status,o=e.statusText;if(e.ok){if(this.method!=="HEAD"){let d=await e.text();if(d!=="")if(this.headers.get("Accept")==="text/csv")s=d;else if(this.headers.get("Accept")&&this.headers.get("Accept")?.includes("application/vnd.pgrst.plan+text"))s=d;else try{s=JSON.parse(d)}catch{if(t={message:d},s=null,this.shouldThrowOnError)throw new I({message:d,details:"",hint:"",code:""})}}let c=this.headers.get("Prefer")?.match(/count=(exact|planned|estimated)/),u=e.headers.get("content-range")?.split("/");if(c&&u&&u.length>1&&(n=parseInt(u[1])),this.isMaybeSingle&&Array.isArray(s))if(s.length>1){if(t={code:"PGRST116",details:`Results contain ${s.length} rows, application/vnd.pgrst.object+json requires 1 row`,hint:null,message:"JSON object requested, multiple (or no) rows returned"},s=null,n=null,i=406,o="Not Acceptable",this.shouldThrowOnError)throw new I({...t,hint:t.hint??""})}else s.length===1?s=s[0]:s=null}else{let c=await e.text();try{t=JSON.parse(c),Array.isArray(t)&&e.status===404&&(s=[],t=null,i=200,o="OK")}catch{e.status===404&&c===""?(i=204,o="No Content"):t={message:c}}if(t&&this.shouldThrowOnError)throw new I(t)}return{success:t===null,error:t,data:s,count:n,status:i,statusText:o}}returns(){return this}overrideTypes(){return this}};var z=class extends V{static{a(this,"PostgrestTransformBuilder")}throwOnError(){return super.throwOnError()}select(e){let t=!1,s=(e??"*").split("").map(n=>/\s/.test(n)&&!t?"":(n==='"'&&(t=!t),n)).join("");return this.url.searchParams.set("select",s),this.headers.append("Prefer","return=representation"),this}order(e,{ascending:t=!0,nullsFirst:s,foreignTable:n,referencedTable:i=n}={}){let o=i?`${i}.order`:"order",c=this.url.searchParams.get(o);return this.url.searchParams.set(o,`${c?`${c},`:""}${e}.${t?"asc":"desc"}${s===void 0?"":s?".nullsfirst":".nullslast"}`),this}limit(e,{foreignTable:t,referencedTable:s=t}={}){let n=typeof s>"u"?"limit":`${s}.limit`;return this.url.searchParams.set(n,`${e}`),this}range(e,t,{foreignTable:s,referencedTable:n=s}={}){let i=typeof n>"u"?"offset":`${n}.offset`,o=typeof n>"u"?"limit":`${n}.limit`;return this.url.searchParams.set(i,`${e}`),this.url.searchParams.set(o,`${t-e+1}`),this}abortSignal(e){return this.signal=e,this}single(){return this.headers.set("Accept","application/vnd.pgrst.object+json"),this}maybeSingle(){return this.isMaybeSingle=!0,this}csv(){return this.headers.set("Accept","text/csv"),this}geojson(){return this.headers.set("Accept","application/geo+json"),this}explain({analyze:e=!1,verbose:t=!1,settings:s=!1,buffers:n=!1,wal:i=!1,format:o="text"}={}){let c=[e?"analyze":null,t?"verbose":null,s?"settings":null,n?"buffers":null,i?"wal":null].filter(Boolean).join("|"),u=this.headers.get("Accept")??"application/json";return this.headers.set("Accept",`application/vnd.pgrst.plan+${o}; for="${u}"; options=${c};`),o==="json"?this:this}rollback(){return this.headers.append("Prefer","tx=rollback"),this}returns(){return this}maxAffected(e){return this.headers.append("Prefer","handling=strict"),this.headers.append("Prefer",`max-affected=${e}`),this}};var Ze=new RegExp("[,()]"),A=class extends z{static{a(this,"PostgrestFilterBuilder")}throwOnError(){return super.throwOnError()}eq(e,t){return this.url.searchParams.append(e,`eq.${t}`),this}neq(e,t){return this.url.searchParams.append(e,`neq.${t}`),this}gt(e,t){return this.url.searchParams.append(e,`gt.${t}`),this}gte(e,t){return this.url.searchParams.append(e,`gte.${t}`),this}lt(e,t){return this.url.searchParams.append(e,`lt.${t}`),this}lte(e,t){return this.url.searchParams.append(e,`lte.${t}`),this}like(e,t){return this.url.searchParams.append(e,`like.${t}`),this}likeAllOf(e,t){return this.url.searchParams.append(e,`like(all).{${t.join(",")}}`),this}likeAnyOf(e,t){return this.url.searchParams.append(e,`like(any).{${t.join(",")}}`),this}ilike(e,t){return this.url.searchParams.append(e,`ilike.${t}`),this}ilikeAllOf(e,t){return this.url.searchParams.append(e,`ilike(all).{${t.join(",")}}`),this}ilikeAnyOf(e,t){return this.url.searchParams.append(e,`ilike(any).{${t.join(",")}}`),this}regexMatch(e,t){return this.url.searchParams.append(e,`match.${t}`),this}regexIMatch(e,t){return this.url.searchParams.append(e,`imatch.${t}`),this}is(e,t){return this.url.searchParams.append(e,`is.${t}`),this}isDistinct(e,t){return this.url.searchParams.append(e,`isdistinct.${t}`),this}in(e,t){let s=Array.from(new Set(t)).map(n=>typeof n=="string"&&Ze.test(n)?`"${n}"`:`${n}`).join(",");return this.url.searchParams.append(e,`in.(${s})`),this}notIn(e,t){let s=Array.from(new Set(t)).map(n=>typeof n=="string"&&Ze.test(n)?`"${n}"`:`${n}`).join(",");return this.url.searchParams.append(e,`not.in.(${s})`),this}contains(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cs.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cs.{${t.join(",")}}`):this.url.searchParams.append(e,`cs.${JSON.stringify(t)}`),this}containedBy(e,t){return typeof t=="string"?this.url.searchParams.append(e,`cd.${t}`):Array.isArray(t)?this.url.searchParams.append(e,`cd.{${t.join(",")}}`):this.url.searchParams.append(e,`cd.${JSON.stringify(t)}`),this}rangeGt(e,t){return this.url.searchParams.append(e,`sr.${t}`),this}rangeGte(e,t){return this.url.searchParams.append(e,`nxl.${t}`),this}rangeLt(e,t){return this.url.searchParams.append(e,`sl.${t}`),this}rangeLte(e,t){return this.url.searchParams.append(e,`nxr.${t}`),this}rangeAdjacent(e,t){return this.url.searchParams.append(e,`adj.${t}`),this}overlaps(e,t){return typeof t=="string"?this.url.searchParams.append(e,`ov.${t}`):this.url.searchParams.append(e,`ov.{${t.join(",")}}`),this}textSearch(e,t,{config:s,type:n}={}){let i="";n==="plain"?i="pl":n==="phrase"?i="ph":n==="websearch"&&(i="w");let o=s===void 0?"":`(${s})`;return this.url.searchParams.append(e,`${i}fts${o}.${t}`),this}match(e){return Object.entries(e).filter(([t,s])=>s!==void 0).forEach(([t,s])=>{this.url.searchParams.append(t,`eq.${s}`)}),this}not(e,t,s){return this.url.searchParams.append(e,`not.${t}.${s}`),this}or(e,{foreignTable:t,referencedTable:s=t}={}){let n=s?`${s}.or`:"or";return this.url.searchParams.append(n,`(${e})`),this}filter(e,t,s){return this.url.searchParams.append(e,`${t}.${s}`),this}};var G=class{static{a(this,"PostgrestQueryBuilder")}url;headers;schema;signal;fetch;urlLengthLimit;retry;constructor(e,{headers:t={},schema:s,fetch:n,urlLengthLimit:i=8e3,retry:o}){this.url=e,this.headers=new Headers(t),this.schema=s,this.fetch=n,this.urlLengthLimit=i,this.retry=o}cloneRequestState(){return{url:new URL(this.url.toString()),headers:new Headers(this.headers)}}select(e,t){let{head:s=!1,count:n}=t??{},i=s?"HEAD":"GET",o=!1,c=(e??"*").split("").map(l=>/\s/.test(l)&&!o?"":(l==='"'&&(o=!o),l)).join(""),{url:u,headers:d}=this.cloneRequestState();return u.searchParams.set("select",c),n&&d.append("Prefer",`count=${n}`),new A({method:i,url:u,headers:d,schema:this.schema,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}insert(e,{count:t,defaultToNull:s=!0}={}){let n="POST",{url:i,headers:o}=this.cloneRequestState();if(t&&o.append("Prefer",`count=${t}`),s||o.append("Prefer","missing=default"),Array.isArray(e)){let c=e.reduce((u,d)=>u.concat(Object.keys(d)),[]);if(c.length>0){let u=[...new Set(c)].map(d=>`"${d}"`);i.searchParams.set("columns",u.join(","))}}return new A({method:n,url:i,headers:o,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}upsert(e,{onConflict:t,ignoreDuplicates:s=!1,count:n,defaultToNull:i=!0}={}){let o="POST",{url:c,headers:u}=this.cloneRequestState();if(u.append("Prefer",`resolution=${s?"ignore":"merge"}-duplicates`),t!==void 0&&c.searchParams.set("on_conflict",t),n&&u.append("Prefer",`count=${n}`),i||u.append("Prefer","missing=default"),Array.isArray(e)){let d=e.reduce((l,f)=>l.concat(Object.keys(f)),[]);if(d.length>0){let l=[...new Set(d)].map(f=>`"${f}"`);c.searchParams.set("columns",l.join(","))}}return new A({method:o,url:c,headers:u,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}update(e,{count:t}={}){let s="PATCH",{url:n,headers:i}=this.cloneRequestState();return t&&i.append("Prefer",`count=${t}`),new A({method:s,url:n,headers:i,schema:this.schema,body:e,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}delete({count:e}={}){let t="DELETE",{url:s,headers:n}=this.cloneRequestState();return e&&n.append("Prefer",`count=${e}`),new A({method:t,url:s,headers:n,schema:this.schema,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};var N=class r{static{a(this,"PostgrestClient")}url;headers;schemaName;fetch;urlLengthLimit;retry;constructor(e,{headers:t={},schema:s,fetch:n,timeout:i,urlLengthLimit:o=8e3,retry:c}={}){this.url=e,this.headers=new Headers(t),this.schemaName=s,this.urlLengthLimit=o;let u=n??globalThis.fetch;i!==void 0&&i>0?this.fetch=(d,l)=>{let f=new AbortController,g=setTimeout(()=>f.abort(),i),y=l?.signal;if(y){if(y.aborted)return clearTimeout(g),u(d,l);let ne=a(()=>{clearTimeout(g),f.abort()},"abortHandler");return y.addEventListener("abort",ne,{once:!0}),u(d,{...l,signal:f.signal}).finally(()=>{clearTimeout(g),y.removeEventListener("abort",ne)})}return u(d,{...l,signal:f.signal}).finally(()=>clearTimeout(g))}:this.fetch=u,this.retry=c}from(e){if(!e||typeof e!="string"||e.trim()==="")throw new Error("Invalid relation name: relation must be a non-empty string.");let t=new URL(`${this.url}/${e}`);return new G(t,{headers:new Headers(this.headers),schema:this.schemaName,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}schema(e){return new r(this.url,{headers:this.headers,schema:e,fetch:this.fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}rpc(e,t={},{head:s=!1,get:n=!1,count:i}={}){let o,c=new URL(`${this.url}/rpc/${e}`),u,d=a(g=>g!==null&&typeof g=="object"&&(!Array.isArray(g)||g.some(d)),"_isObject"),l=s&&Object.values(t).some(d);l?(o="POST",u=t):s||n?(o=s?"HEAD":"GET",Object.entries(t).filter(([g,y])=>y!==void 0).map(([g,y])=>[g,Array.isArray(y)?`{${y.join(",")}}`:`${y}`]).forEach(([g,y])=>{c.searchParams.append(g,y)})):(o="POST",u=t);let f=new Headers(this.headers);return l?f.set("Prefer",i?`count=${i},return=minimal`:"return=minimal"):i&&f.set("Prefer",`count=${i}`),new A({method:o,url:c,headers:f,schema:this.schemaName,body:u,fetch:this.fetch??fetch,urlLengthLimit:this.urlLengthLimit,retry:this.retry})}};var J=class{static{a(this,"WorkBuddyDatabaseModule")}client;constructor(e,t){this.client=new N(`${e.endpoint}${R.database}`,{fetch:t}),this.from=this.client.from.bind(this.client),this.rpc=this.client.rpc.bind(this.client)}from;rpc;get url(){return this.client.url}};function et(r,e){return new J(r,e)}a(et,"createDatabaseModule");var x=class extends Error{static{a(this,"CloudOpenAIError")}error;status;requestId;retryAfterMs;constructor(e,t={}){let s=typeof e=="string"?{message:e,type:"server_error",param:null,code:null}:e;super(s.message),this.name="CloudOpenAIError",this.error=s,this.status=t.status,this.requestId=t.requestId,this.retryAfterMs=t.retryAfterMs,t.cause!==void 0&&("cause"in this||Object.defineProperty(this,"cause",{value:t.cause,writable:!1,enumerable:!1,configurable:!1}))}};function tt(r){if(!r)return;let e=r.trim(),t=Number(e);if(!isNaN(t)&&t>=0&&Number.isInteger(t))return t*1e3;let s=Date.parse(e);if(!isNaN(s)){let n=s-Date.now();return n>0?n:0}}a(tt,"parseRetryAfter");function m(...r){return r.find(e=>typeof e=="string"&&e.length>0)}a(m,"stringField");function k(...r){return r.find(e=>typeof e=="number"&&Number.isFinite(e))}a(k,"numberField");function E(...r){return r.find(e=>typeof e=="boolean")}a(E,"booleanField");function rt(...r){for(let e of r){if(typeof e=="number"&&Number.isFinite(e))return e;if(e!==null&&typeof e=="object"&&!Array.isArray(e))return Jt(e)}}a(rt,"contextWindowField");function Jt(r){let e={};for(let[t,s]of Object.entries(r)){if(t==="supportedLengths"){Array.isArray(s)&&(e.supportedLengths=s.filter(n=>typeof n=="number"&&Number.isFinite(n)));continue}if(t==="defaultLength"){typeof s=="number"&&Number.isFinite(s)&&(e.defaultLength=s);continue}Object.defineProperty(e,t,{value:s,writable:!0,enumerable:!0,configurable:!0})}return e}a(Jt,"normalizeContextWindowObject");function st(r){if(!r||typeof r!="object")return;let e=r,t=Array.isArray(e.input)?e.input.filter(n=>typeof n=="string"):void 0,s=Array.isArray(e.output)?e.output.filter(n=>typeof n=="string"):void 0;return t?.length||s?.length?{...t?.length?{input:t}:{},...s?.length?{output:s}:{}}:void 0}a(st,"modalitiesField");function nt(r){if(!r||typeof r!="object")return;let t=Object.entries(r).filter(([,s])=>typeof s=="boolean");return t.length?Object.fromEntries(t):void 0}a(nt,"capabilitiesField");function it(r){if(!r||typeof r!="object")return;let e=r,t={...m(e.currency)?{currency:e.currency}:{},...k(e.inputPerMillionTokens)!==void 0?{inputPerMillionTokens:e.inputPerMillionTokens}:{},...k(e.outputPerMillionTokens)!==void 0?{outputPerMillionTokens:e.outputPerMillionTokens}:{},...m(e.displayText)?{displayText:e.displayText}:{}};return Object.keys(t).length?t:void 0}a(it,"pricingField");function ot(r){if(!r||typeof r!="object")return;let e=r,t={},s=m(e.effort);s!==void 0&&(t.effort=s);let n=m(e.defaultEffort);n!==void 0&&(t.defaultEffort=n),Array.isArray(e.supportedEfforts)&&(t.supportedEfforts=e.supportedEfforts.filter(c=>typeof c=="string"));let i=m(e.summary);i!==void 0&&(i==="auto"||i==="concise"||i==="detailed")&&(t.summary=i);let o=E(e.canDisableThinking);return o!==void 0&&(t.canDisableThinking=o),Object.keys(t).length>0?t:void 0}a(ot,"reasoningField");function Yt(r){let e=m(r.id,r.ID);if(!e)return null;let t=E(r.enabled,r.Enabled),s=E(r.disabled,r.Disabled),n,i;return t!==void 0?(n=t,s!==void 0&&(i=s)):s!==void 0?(i=s,n=!s):n=!0,{id:e,name:m(r.name,r.Name)??e,...m(r.provider,r.Provider)?{provider:m(r.provider,r.Provider)}:{},...m(r.vendor,r.Vendor)?{vendor:m(r.vendor,r.Vendor)}:{},...m(r.family,r.Family)?{family:m(r.family,r.Family)}:{},...m(r.version,r.Version)?{version:m(r.version,r.Version)}:{},...m(r.description,r.Description)?{description:m(r.description,r.Description)}:{},...m(r.descriptionZh,r.DescriptionZh)?{descriptionZh:m(r.descriptionZh,r.DescriptionZh)}:{},...m(r.descriptionEn,r.DescriptionEn)?{descriptionEn:m(r.descriptionEn,r.DescriptionEn)}:{},...m(r.iconUrl,r.IconURL)?{iconUrl:m(r.iconUrl,r.IconURL)}:{},...rt(r.contextWindow,r.ContextWindow)!==void 0?{contextWindow:rt(r.contextWindow,r.ContextWindow)}:{},...k(r.maxInputTokens,r.MaxInputTokens)!==void 0?{maxInputTokens:k(r.maxInputTokens,r.MaxInputTokens)}:{},...k(r.maxOutputTokens,r.MaxOutputTokens)!==void 0?{maxOutputTokens:k(r.maxOutputTokens,r.MaxOutputTokens)}:{},...st(r.modalities??r.Modalities)?{modalities:st(r.modalities??r.Modalities)}:{},...nt(r.capabilities??r.Capabilities)?{capabilities:nt(r.capabilities??r.Capabilities)}:{},enabled:n,...i!==void 0?{disabled:i}:{},...E(r.isDefault,r.IsDefault)!==void 0?{isDefault:E(r.isDefault,r.IsDefault)}:{},...k(r.sortOrder,r.SortOrder)!==void 0?{sortOrder:k(r.sortOrder,r.SortOrder)}:{},...it(r.pricing??r.Pricing)?{pricing:it(r.pricing??r.Pricing)}:{},...m(r.credits,r.Credits)?{credits:m(r.credits,r.Credits)}:{},...k(r.maxAllowedSize,r.MaxAllowedSize)!==void 0?{maxAllowedSize:k(r.maxAllowedSize,r.MaxAllowedSize)}:{},...E(r.disabledMultimodal,r.DisabledMultimodal)!==void 0?{disabledMultimodal:E(r.disabledMultimodal,r.DisabledMultimodal)}:{},...E(r.supportsImages,r.SupportsImages)!==void 0?{supportsImages:E(r.supportsImages,r.SupportsImages)}:{},...E(r.supportsToolCall,r.SupportsToolCall)!==void 0?{supportsToolCall:E(r.supportsToolCall,r.SupportsToolCall)}:{},...E(r.supportsReasoning,r.SupportsReasoning)!==void 0?{supportsReasoning:E(r.supportsReasoning,r.SupportsReasoning)}:{},...E(r.onlyReasoning,r.OnlyReasoning)!==void 0?{onlyReasoning:E(r.onlyReasoning,r.OnlyReasoning)}:{},...ot(r.reasoning??r.Reasoning)?{reasoning:ot(r.reasoning??r.Reasoning)}:{},...k(r.temperature,r.Temperature)!==void 0?{temperature:k(r.temperature,r.Temperature)}:{},...k(r.top_k,r.Top_K)!==void 0?{top_k:k(r.top_k,r.Top_K)}:{},...k(r.top_p,r.Top_P)!==void 0?{top_p:k(r.top_p,r.Top_P)}:{},...k(r.repetition_penalty,r.Repetition_Penalty)!==void 0?{repetition_penalty:k(r.repetition_penalty,r.Repetition_Penalty)}:{}}}a(Yt,"normalizeModel");function Te(r){return r.name||r.id}a(Te,"getModelDisplayName");function Oe(r,e){return r.capabilities?.[e]}a(Oe,"getModelCapability");var he=class{static{a(this,"ModelsAPI")}baseUrl;fetch;constructor(e,t){this.baseUrl=e,this.fetch=t}async list(e){let t;try{t=await this.fetch(`${this.baseUrl}/models`,{method:"GET",headers:{Accept:"application/json"},signal:e})}catch(c){throw c instanceof Error&&c.name==="AbortError"?c:new x({message:`Network error: ${c?.message??"unknown"}`,type:"server_error",param:null,code:"gateway_network_error"},{cause:c})}if(!t.ok)throw await Ae(t);let s=await t.text(),n;try{n=JSON.parse(s)}catch{throw new x({message:"Failed to parse models response: invalid JSON",type:"server_error",param:null,code:"gateway_invalid_response"})}let i=Array.isArray(n)?n:Array.isArray(n?.data)?n.data:[],o=[];for(let c of i){let u=Yt(c);u&&o.push(u)}return o}};async function Ae(r){let e=await r.text().catch(()=>""),t;try{let i=JSON.parse(e);if(i&&typeof i=="object"&&i.error){let o=i.error;t={message:typeof o.message=="string"?o.message:`HTTP ${r.status}`,type:typeof o.type=="string"?o.type:"server_error",param:o.param===void 0?null:o.param,code:o.code===void 0?null:o.code}}else t={message:typeof i=="string"?i:`HTTP ${r.status}`,type:"server_error",param:null,code:null}}catch{t={message:e||`HTTP ${r.status}`,type:"server_error",param:null,code:null}}let s=r.headers.get("x-request-id")??void 0,n=tt(r.headers.get("retry-after"));return new x(t,{status:r.status,requestId:s,retryAfterMs:n})}a(Ae,"httpError");var fe=class{static{a(this,"Utf8Decoder")}codePoint=0;bytesNeeded=0;bytesSeen=0;lowerBoundary=128;upperBoundary=191;bomSeen=!1;streaming=!1;resetSequence(){this.codePoint=0,this.bytesNeeded=0,this.bytesSeen=0,this.lowerBoundary=128,this.upperBoundary=191}decode(e=new Uint8Array,t={}){this.streaming||(this.resetSequence(),this.bomSeen=!1),this.streaming=t.stream===!0;let s="",n=a(i=>{!this.bomSeen&&(this.bomSeen=!0,i===65279)||(s+=String.fromCodePoint(i))},"emit");for(let i=0;i<e.length;i++){let o=e[i];if(this.bytesNeeded===0){o<=127?n(o):o>=194&&o<=223?(this.bytesNeeded=1,this.codePoint=o&31):o>=224&&o<=239?(this.bytesNeeded=2,this.codePoint=o&15,o===224&&(this.lowerBoundary=160),o===237&&(this.upperBoundary=159)):o>=240&&o<=244?(this.bytesNeeded=3,this.codePoint=o&7,o===240&&(this.lowerBoundary=144),o===244&&(this.upperBoundary=143)):n(65533);continue}if(o<this.lowerBoundary||o>this.upperBoundary){this.resetSequence(),n(65533),i--;continue}this.lowerBoundary=128,this.upperBoundary=191,this.codePoint=this.codePoint<<6|o&63,this.bytesSeen++,this.bytesSeen===this.bytesNeeded&&(n(this.codePoint),this.resetSequence())}return!this.streaming&&this.bytesNeeded>0&&(n(65533),this.resetSequence()),s}};var Xt=class{static{a(this,"SSEDecoder")}event=null;dataParts=[];decode(e){let t=e;if(t.endsWith("\r")&&(t=t.slice(0,-1)),t===""){if(this.event===null&&this.dataParts.length===0)return null;let o={event:this.event,data:this.dataParts.join(`
+`)};return this.event=null,this.dataParts=[],o}if(t.startsWith(":"))return null;let s=t.indexOf(":"),n,i;if(s===-1)n=t,i="";else{n=t.slice(0,s);let o=t.slice(s+1);o.startsWith(" ")&&(o=o.slice(1)),i=o}return n==="event"?this.event=i:n==="data"&&this.dataParts.push(i),null}flush(){if(this.event===null&&this.dataParts.length===0)return null;let e={event:this.event,data:this.dataParts.join(`
+`)};return this.event=null,this.dataParts=[],e}},Qt=class{static{a(this,"LineDecoder")}buffer=new Uint8Array;decoder;constructor(){this.decoder=typeof TextDecoder>"u"?new fe:new TextDecoder("utf-8")}decode(e){let t=new Uint8Array(this.buffer.length+e.length);t.set(this.buffer),t.set(e,this.buffer.length),this.buffer=t;let s=[],n=0;for(let i=0;i<this.buffer.length;i++)if(this.buffer[i]===10||this.buffer[i]===13){let o=this.buffer.subarray(n,i),c=this.decoder.decode(o,{stream:!0});s.push(c),this.buffer[i]===13&&i+1<this.buffer.length&&this.buffer[i+1]===10&&i++,n=i+1}return n>0&&(this.buffer=this.buffer.slice(n)),s}flush(){if(this.buffer.length===0){let t=this.decoder.decode();return t?[t]:[]}let e=this.decoder.decode(this.buffer,{stream:!1});return this.buffer=new Uint8Array,e?[e]:[]}},at="[DONE]";async function*ct(r,e){let t=new Xt,s=new Qt,n=r.getReader(),i=!1,o=a(()=>{i=!0,n.cancel().catch(()=>{})},"onAbort");if(e){if(e.aborted)return;e.addEventListener("abort",o,{once:!0})}try{for(;;){if(i)return;let u;try{u=await n.read()}catch(f){if(i||f instanceof Error&&f.name==="AbortError")return;throw f}let{done:d,value:l}=u;if(d)break;for(let f of s.decode(l)){let g=t.decode(f);g&&(yield g)}}for(let u of s.flush()){let d=t.decode(u);d&&(yield d)}let c=t.flush();c&&(yield c)}finally{e&&e.removeEventListener("abort",o);try{n.releaseLock()}catch{}}}a(ct,"iterSSEEvents");function Zt(r,e){let t=e?{requestId:e}:{};try{let s=JSON.parse(r);if(s&&typeof s=="object"){let n=s.error??s;if(n&&typeof n=="object")return new x({message:typeof n.message=="string"?n.message:"Stream error",type:typeof n.type=="string"?n.type:"server_error",param:n.param===void 0?null:n.param,code:n.code===void 0?null:n.code},t)}}catch{}return new x({message:r||"Stream error",type:"server_error",param:null,code:null},t)}a(Zt,"extractSSEError");var pe=class{static{a(this,"ChatCompletionsAPI")}baseUrl;fetch;constructor(e,t){this.baseUrl=e,this.fetch=t}create(e){if(e.stream!==!0)throw new x({message:"stream must be true; non-streaming chat completions are not supported",type:"invalid_request_error",param:"stream",code:"request_stream_required"});return this.createStreaming(e)}async*createStreaming(e){let{signal:t,conversationId:s,...n}=e;n.stream=!0;let i;try{i=await this.fetch(`${this.baseUrl}/chat/completions`,{method:"POST",headers:{Accept:"text/event-stream","Content-Type":"application/json",...s!==void 0?{"X-Conversation-ID":s}:{}},body:JSON.stringify(n),signal:t})}catch(d){if(d instanceof Error&&d.name==="AbortError")return;throw new x({message:`Network error: ${d?.message??"unknown"}`,type:"server_error",param:null,code:"gateway_network_error"},{cause:d})}if(!i.ok)throw await Ae(i);if(!i.body)throw new x({message:"Response body is empty \u2014 streaming not supported",type:"server_error",param:null,code:"gateway_invalid_response"},{requestId:i.headers.get("x-request-id")??void 0});let o=i.headers.get("x-request-id")??void 0,c=!1,u=!1;try{for await(let d of ct(i.body,t)){if(d.event==="error")throw u=!0,Zt(d.data,o);if(d.event===null||d.event===""){if(d.data===at){c=!0;return}if(!d.data)continue;let l;try{l=JSON.parse(d.data)}catch{throw u=!0,new x({message:`Failed to parse SSE data: ${d.data}`,type:"server_error",param:null,code:"gateway_invalid_response"},{requestId:o})}if(l&&typeof l=="object"&&"error"in l){u=!0;let f=l.error;throw new x({message:typeof f?.message=="string"?f.message:"Stream error",type:typeof f?.type=="string"?f.type:"server_error",param:f?.param===void 0?null:f.param,code:f?.code===void 0?null:f.code},{requestId:o})}yield l}}}catch(d){if(d instanceof Error&&d.name==="AbortError")return;throw u=!0,d}if(!c&&!u&&!t?.aborted)throw new x({message:"\u6D41\u5F0F\u54CD\u5E94\u4E2D\u65AD\u3002",type:"server_error",param:null,code:"gateway_stream_interrupted"},{requestId:o})}};var M=class{static{a(this,"LlmModule")}fetch;baseUrl;models;chat;constructor(e,t){this.fetch=t,this.baseUrl=`${e.endpoint}${R.llm}`,this.models=new he(this.baseUrl,this.fetch),this.chat={completions:new pe(this.baseUrl,this.fetch)}}};var F=class extends Error{static{a(this,"StorageError")}__isStorageError=!0;namespace;status;statusCode;constructor(e,t="storage",s,n){super(e),this.namespace=t,this.name=t==="vectors"?"StorageVectorsError":"StorageError",this.status=s,this.statusCode=n}toJSON(){return{name:this.name,message:this.message,status:this.status,statusCode:this.statusCode}}};function U(r){return typeof r=="object"&&r!==null&&"__isStorageError"in r}a(U,"isStorageError");var C=class extends F{static{a(this,"StorageApiError")}status;statusCode;code;constructor(e,t,s,n="storage",i){super(e,n,t,s),this.name=n==="vectors"?"StorageVectorsApiError":"StorageApiError",this.status=t,this.statusCode=s,this.code=i}toJSON(){return{...super.toJSON(),code:this.code}}},q=class extends F{static{a(this,"StorageUnknownError")}originalError;constructor(e,t,s="storage"){super(e,s),this.name=s==="vectors"?"StorageVectorsUnknownError":"StorageUnknownError",this.originalError=t}};function L(r,e,t){let s={...r},n=e.toLowerCase();for(let i of Object.keys(s))i.toLowerCase()===n&&delete s[i];return s[n]=t,s}a(L,"setHeader");function ut(r){let e={};for(let[t,s]of Object.entries(r))e[t.toLowerCase()]=s;return e}a(ut,"normalizeHeaders");var dt=a(r=>r?(...e)=>r(...e):(...e)=>fetch(...e),"resolveFetch");var lt=a(r=>{if(typeof r!="object"||r===null)return!1;let e=Object.getPrototypeOf(r);return(e===null||e===Object.prototype||Object.getPrototypeOf(e)===null)&&!(Symbol.toStringTag in r)&&!(Symbol.iterator in r)},"isPlainObject"),me=a(r=>{if(Array.isArray(r))return r.map(t=>me(t));if(typeof r=="function"||r!==Object(r))return r;let e={};return Object.entries(r).forEach(([t,s])=>{let n=t.replace(/([-_][a-z])/gi,i=>i.toUpperCase().replace(/[-_]/g,""));e[n]=me(s)}),e},"recursiveToCamel");var ht=a(r=>r.split("/").map(encodeURIComponent).join("/"),"encodeStoragePath");var ft=a(r=>{if(typeof r=="object"&&r!==null){let e=r;if(typeof e.msg=="string")return e.msg;if(typeof e.message=="string")return e.message;if(typeof e.error_description=="string")return e.error_description;if(typeof e.error=="string")return e.error;if(typeof e.error=="object"&&e.error!==null){let t=e.error;if(typeof t.message=="string")return t.message}}return JSON.stringify(r)},"_getErrorMessage"),er=a(async(r,e,t,s)=>{if(r!==null&&typeof r=="object"&&"json"in r&&typeof r.json=="function"){let i=r,o=parseInt(String(i.status),10);Number.isFinite(o)||(o=500),i.json().then(c=>{let u=c?.statusCode||c?.code||o+"";e(new C(ft(c),o,u,s,c?.code))}).catch(()=>{let c=o+"",u=i.statusText||`HTTP ${o} error`;e(new C(u,o,c,s))})}else e(new q(ft(r),r,s))},"handleError"),tr=a((r,e,t,s)=>{let n={method:r,headers:e?.headers||{}};if(r==="GET"||r==="HEAD"||!s)return{...n,...t};if(lt(s)){let i=e?.headers||{},o;for(let[c,u]of Object.entries(i))c.toLowerCase()==="content-type"&&(o=u);n.headers=L(i,"Content-Type",o??"application/json"),n.body=JSON.stringify(s)}else n.body=s;return e?.duplex&&(n.duplex=e.duplex),{...n,...t}},"_getRequestParams");async function Y(r,e,t,s,n,i,o){return new Promise((c,u)=>{r(t,tr(e,s,n,i)).then(d=>{if(!d.ok)throw d;if(s?.noResolveJson)return d;if(o==="vectors"){let l=d.headers.get("content-type");if(d.headers.get("content-length")==="0"||d.status===204)return{};if(!l||!l.includes("application/json"))return{}}return d.json()}).then(d=>c(d)).catch(d=>er(d,u,s,o))})}a(Y,"_handleRequest");function pt(r="storage"){return{get:a(async(e,t,s,n)=>Y(e,"GET",t,s,n,void 0,r),"get"),post:a(async(e,t,s,n,i)=>Y(e,"POST",t,n,i,s,r),"post"),put:a(async(e,t,s,n,i)=>Y(e,"PUT",t,n,i,s,r),"put"),head:a(async(e,t,s,n)=>Y(e,"HEAD",t,{...s,noResolveJson:!0},n,void 0,r),"head"),remove:a(async(e,t,s,n,i)=>Y(e,"DELETE",t,n,i,s,r),"remove")}}a(pt,"createFetchApi");var rr=pt("storage"),{get:Re,post:$,put:$e,head:mt,remove:Ue}=rr,Ms=pt("vectors");var X=class{static{a(this,"BaseApiClient")}url;headers;fetch;shouldThrowOnError=!1;namespace;constructor(e,t={},s,n="storage"){this.url=e,this.headers=ut(t),this.fetch=dt(s),this.namespace=n}throwOnError(){return this.shouldThrowOnError=!0,this}setHeader(e,t){return this.headers=L(this.headers,e,t),this}async handleOperation(e){try{return{data:await e(),error:null}}catch(t){if(this.shouldThrowOnError)throw t;if(U(t))return{data:null,error:t};throw t}}};var Q=class{static{a(this,"StreamDownloadBuilder")}downloadFn;shouldThrowOnError;[Symbol.toStringTag]="StreamDownloadBuilder";promise=null;constructor(e,t){this.downloadFn=e,this.shouldThrowOnError=t}then(e,t){return this.getPromise().then(e,t)}catch(e){return this.getPromise().catch(e)}finally(e){return this.getPromise().finally(e)}getPromise(){return this.promise||(this.promise=this.execute()),this.promise}async execute(){try{return{data:(await this.downloadFn()).body,error:null}}catch(e){if(this.shouldThrowOnError)throw e;if(U(e))return{data:null,error:e};throw e}}};var Z=class{static{a(this,"BlobDownloadBuilder")}downloadFn;shouldThrowOnError;[Symbol.toStringTag]="BlobDownloadBuilder";promise=null;constructor(e,t){this.downloadFn=e,this.shouldThrowOnError=t}asStream(){return new Q(this.downloadFn,this.shouldThrowOnError)}then(e,t){return this.getPromise().then(e,t)}catch(e){return this.getPromise().catch(e)}finally(e){return this.getPromise().finally(e)}getPromise(){return this.promise||(this.promise=this.execute()),this.promise}async execute(){try{return{data:await(await this.downloadFn()).blob(),error:null}}catch(e){if(this.shouldThrowOnError)throw e;if(U(e))return{data:null,error:e};throw e}}};var Ie={limit:100,offset:0,sortBy:{column:"name",order:"asc"}},gt={cacheControl:"3600",contentType:"text/plain;charset=UTF-8",upsert:!1},ee=class extends X{static{a(this,"StorageFileApi")}bucketId;constructor(e,t={},s,n){super(e,t,n,"storage"),this.bucketId=s}async uploadOrUpdate(e,t,s,n){return this.handleOperation(async()=>{let i,o={...gt,...n},c={...this.headers,...e==="POST"&&{"x-upsert":String(o.upsert)}},u=o.metadata;if(typeof Blob<"u"&&s instanceof Blob?(i=new FormData,i.append("cacheControl",o.cacheControl),u&&i.append("metadata",this.encodeMetadata(u)),i.append("",s)):typeof FormData<"u"&&s instanceof FormData?(i=s,i.has("cacheControl")||i.append("cacheControl",o.cacheControl),u&&!i.has("metadata")&&i.append("metadata",this.encodeMetadata(u))):(i=s,c["cache-control"]=`max-age=${o.cacheControl}`,c["content-type"]=o.contentType,u&&(c["x-metadata"]=this.toBase64(this.encodeMetadata(u))),(typeof ReadableStream<"u"&&i instanceof ReadableStream||i&&typeof i=="object"&&"pipe"in i&&typeof i.pipe=="function")&&!o.duplex&&(o.duplex="half")),n?.headers)for(let[g,y]of Object.entries(n.headers))c=L(c,g,y);let d=this._removeEmptyFolders(t),l=this._getFinalPath(d),f=await(e=="PUT"?$e:$)(this.fetch,`${this.url}/object/${l}`,i,{headers:c,...o?.duplex?{duplex:o.duplex}:{}});return{path:d,id:f.Id,fullPath:f.Key}})}async upload(e,t,s){return this.uploadOrUpdate("POST",e,t,s)}async uploadToSignedUrl(e,t,s,n){let i=this._removeEmptyFolders(e),o=this._getFinalPath(i),c=new URL(this.url+`/object/upload/sign/${o}`);return c.searchParams.set("token",t),this.handleOperation(async()=>{let u,d={...gt,...n},l={...this.headers,"x-upsert":String(d.upsert)},f=d.metadata;if(typeof Blob<"u"&&s instanceof Blob?(u=new FormData,u.append("cacheControl",d.cacheControl),f&&u.append("metadata",this.encodeMetadata(f)),u.append("",s)):typeof FormData<"u"&&s instanceof FormData?(u=s,u.has("cacheControl")||u.append("cacheControl",d.cacheControl),f&&!u.has("metadata")&&u.append("metadata",this.encodeMetadata(f))):(u=s,l["cache-control"]=`max-age=${d.cacheControl}`,l["content-type"]=d.contentType,f&&(l["x-metadata"]=this.toBase64(this.encodeMetadata(f))),(typeof ReadableStream<"u"&&u instanceof ReadableStream||u&&typeof u=="object"&&"pipe"in u&&typeof u.pipe=="function")&&!d.duplex&&(d.duplex="half")),n?.headers)for(let[y,ne]of Object.entries(n.headers))l=L(l,y,ne);let g=await $e(this.fetch,c.toString(),u,{headers:l,...d?.duplex?{duplex:d.duplex}:{}});return{path:i,fullPath:g.Key}})}async createSignedUploadUrl(e,t){return this.handleOperation(async()=>{let s=this._getFinalPath(e),n={...this.headers};t?.upsert&&(n["x-upsert"]="true");let i=await $(this.fetch,`${this.url}/object/upload/sign/${s}`,{},{headers:n}),o=new URL(this.url+i.url),c=o.searchParams.get("token");if(!c)throw new F("No token returned by API");return{signedUrl:o.toString(),path:e,token:c}})}async update(e,t,s){return this.uploadOrUpdate("PUT",e,t,s)}async move(e,t,s){return this.handleOperation(async()=>await $(this.fetch,`${this.url}/object/move`,{bucketId:this.bucketId,sourceKey:e,destinationKey:t,destinationBucket:s?.destinationBucket},{headers:this.headers}))}async copy(e,t,s){return this.handleOperation(async()=>({path:(await $(this.fetch,`${this.url}/object/copy`,{bucketId:this.bucketId,sourceKey:e,destinationKey:t,destinationBucket:s?.destinationBucket},{headers:this.headers})).Key}))}async createSignedUrl(e,t,s){return this.handleOperation(async()=>{let n=this._getFinalPath(e),i=typeof s?.transform=="object"&&s.transform!==null&&Object.keys(s.transform).length>0,o=await $(this.fetch,`${this.url}/object/sign/${n}`,{expiresIn:t,...i?{transform:s.transform}:{}},{headers:this.headers}),c=new URLSearchParams;s?.download&&c.set("download",s.download===!0?"":s.download),s?.cacheNonce!=null&&c.set("cacheNonce",String(s.cacheNonce));let u=c.toString();return{signedUrl:encodeURI(`${this.url}${o.signedURL}${u?`&${u}`:""}`)}})}async createSignedUrls(e,t,s){return this.handleOperation(async()=>{let n=await $(this.fetch,`${this.url}/object/sign/${this.bucketId}`,{expiresIn:t,paths:e},{headers:this.headers}),i=new URLSearchParams;s?.download&&i.set("download",s.download===!0?"":s.download),s?.cacheNonce!=null&&i.set("cacheNonce",String(s.cacheNonce));let o=i.toString();return n.map(c=>({...c,signedUrl:c.signedURL?encodeURI(`${this.url}${c.signedURL}${o?`&${o}`:""}`):null}))})}download(e,t,s){let i=typeof t?.transform=="object"&&t.transform!==null&&Object.keys(t.transform).length>0?"render/image/authenticated":"object",o=new URLSearchParams;t?.transform&&this.applyTransformOptsToQuery(o,t.transform),t?.cacheNonce!=null&&o.set("cacheNonce",String(t.cacheNonce));let c=o.toString(),u=this._getFinalPath(e),d=a(()=>Re(this.fetch,`${this.url}/${i}/${u}${c?`?${c}`:""}`,{headers:this.headers,noResolveJson:!0},s),"downloadFn");return new Z(d,this.shouldThrowOnError)}async info(e){let t=this._getFinalPath(e);return this.handleOperation(async()=>{let s=await Re(this.fetch,`${this.url}/object/info/${t}`,{headers:this.headers});return me(s)})}async exists(e){let t=this._getFinalPath(e);try{return await mt(this.fetch,`${this.url}/object/${t}`,{headers:this.headers}),{data:!0,error:null}}catch(s){if(this.shouldThrowOnError)throw s;if(U(s)){let n=s instanceof C?s.status:s instanceof q?s.originalError?.status:void 0;if(n!==void 0&&[400,404].includes(n))return{data:!1,error:s}}throw s}}getPublicUrl(e,t){let s=this._getFinalPath(e),n=new URLSearchParams;t?.download&&n.set("download",t.download===!0?"":t.download),t?.transform&&this.applyTransformOptsToQuery(n,t.transform),t?.cacheNonce!=null&&n.set("cacheNonce",String(t.cacheNonce));let i=n.toString(),c=typeof t?.transform=="object"&&t.transform!==null&&Object.keys(t.transform).length>0?"render/image":"object";return{data:{publicUrl:encodeURI(`${this.url}/${c}/public/${s}`)+(i?`?${i}`:"")}}}async remove(e){return this.handleOperation(async()=>await Ue(this.fetch,`${this.url}/object/${this.bucketId}`,{prefixes:e},{headers:this.headers}))}async purgeCache(e,t,s){return this.handleOperation(async()=>{let n=ht(this._getFinalPath(e)),i=new URLSearchParams;t?.transformations&&i.set("transformations","true");let o=i.toString();return await Ue(this.fetch,`${this.url}/cdn/${n}${o?`?${o}`:""}`,{},{headers:this.headers},s)})}async list(e,t,s){return this.handleOperation(async()=>{let n=t?.sortBy?{...Ie.sortBy,...t.sortBy}:Ie.sortBy,i={...Ie,...t,sortBy:n,prefix:e||""};return await $(this.fetch,`${this.url}/object/list/${this.bucketId}`,i,{headers:this.headers},s)})}async listV2(e,t){return this.handleOperation(async()=>{let s={...e};return await $(this.fetch,`${this.url}/object/list-v2/${this.bucketId}`,s,{headers:this.headers},t)})}encodeMetadata(e){return JSON.stringify(e)}toBase64(e){return typeof Buffer<"u"?Buffer.from(e).toString("base64"):btoa(e)}_getFinalPath(e){return`${this.bucketId}/${e.replace(/^\/+/,"")}`}_removeEmptyFolders(e){return e.replace(/^\/|\/$/g,"").replace(/\/+/g,"/")}applyTransformOptsToQuery(e,t){return t.width&&e.set("width",t.width.toString()),t.height&&e.set("height",t.height.toString()),t.resize&&e.set("resize",t.resize),t.format&&e.set("format",t.format),t.quality&&e.set("quality",t.quality.toString()),e}};var yt="2.112.3";var bt={"X-Client-Info":`storage-js/${yt}`};var W="runtime",ge=600,ye=3600,w=class extends Error{static{a(this,"CloudStoragePathError")}constructor(e){super(e),this.name="CloudStoragePathError"}},te=class{static{a(this,"WorkBuddyStorageDownload")}blob;stream;[Symbol.toStringTag]="WorkBuddyStorageDownload";constructor(e,t){this.blob=e,this.stream=t}asStream(){return this.stream()}then(e,t){return this.blob().then(e,t)}catch(e){return this.blob().catch(e)}finally(e){return this.blob().finally(e)}},H=class{static{a(this,"WorkBuddyStorageBucket")}fileApi;constructor(e){this.fileApi=e}upload(e,t,s){return _(this.fileApi.upload(v(e),t,s))}update(e,t,s){return _(this.fileApi.update(v(e),t,s))}list(e="",t){return _(this.fileApi.list(St(e),t))}listPage(e){return _(this.fileApi.listV2({...e,prefix:St(e?.prefix??"")}))}info(e){return _(this.fileApi.info(v(e)))}async exists(e){let t=await this.fileApi.exists(v(e));return t.error?{data:null,error:Et(t.error)}:{data:t.data,error:null}}download(e){let t=this.fileApi.download(v(e));return new te(()=>_(t),()=>_(t.asStream()))}remove(e){if(e.length===0)throw new w("remove requires at least one object path.");return _(this.fileApi.remove(e.map(v)))}copy(e,t){return _(this.fileApi.copy(v(e),v(t)))}move(e,t){return _(this.fileApi.move(v(e),v(t)))}createSignedUrl(e,t=ge){return _(this.fileApi.createSignedUrl(v(e),kt(t)))}createSignedUrls(e,t=ge){if(e.length===0)throw new w("createSignedUrls requires at least one object path.");return _(this.fileApi.createSignedUrls(e.map(v),kt(t)))}createSignedUploadUrl(e,t){return _(this.fileApi.createSignedUploadUrl(v(e),{upsert:t?.upsert??!1}))}uploadToSignedUrl(e,t,s,n){if(!t)throw new w("signed upload token is required.");return _(this.fileApi.uploadToSignedUrl(v(e),t,s,n))}},re=class extends H{static{a(this,"WorkBuddyStorageModule")}runtime;constructor(e){let s=e.from(W);super(s),this.runtime=new H(s)}from(e=W){if(e!==W)throw new w(`Only the "${W}" storage bucket is available.`);return this.runtime}userPath(e,t){return wt("users",e,t)}sharedPath(e,t){return wt("shared",e,t)}};function xt(r,e){let t={from:a(s=>new ee(`${r.endpoint}${R.storage}`,bt,s,e),"from")};return new re(t)}a(xt,"createStorageModule");function wt(r,e,t){let s=sr(e,"owner/user id"),n=Ce(t,!1);return v(`${r}/${s}/${n}`)}a(wt,"scopedPath");function v(r){let e=Ce(r,!1);if(!e.includes("/"))throw new w("Object paths must use users/<uid>/... or shared/<ownerUid>/....");let[t,s,...n]=e.split("/");if(t!=="users"&&t!=="shared"||!s||n.length===0)throw new w("Object paths must use users/<uid>/... or shared/<ownerUid>/....");return e}a(v,"validateObjectPath");function St(r){if(r==="")return"";let e=Ce(r,!0),[t,s]=e.split("/");if(t==="shared"&&!s)return"shared";if(t!=="users"&&t!=="shared"||!s)throw new w("List prefixes must start with users/<uid> or shared/<ownerUid>.");return e}a(St,"validateObjectPrefix");function Ce(r,e){if(typeof r!="string"||r.trim()==="")throw new w("Storage path must be a non-empty relative path.");let t=r.trim();for(let i=0;i<3;i+=1)try{let o=decodeURIComponent(t);if(o===t)break;t=o}catch{throw new w("Storage path contains invalid URL encoding.")}if(t.startsWith("/")||t.includes("\\")||t.includes("\0")||t.includes("//")||!e&&t.endsWith("/"))throw new w("Storage path is not a safe relative object path.");let s=e?t.replace(/\/+$/,""):t;if(s.split("/").some(i=>i===""||i==="."||i===".."))throw new w("Storage path traversal is not allowed.");return s}a(Ce,"validatePath");function sr(r,e){if(!r)throw new w(`${e} is not a valid storage path segment.`);let t=r;for(let s=0;s<3;s+=1)try{let n=decodeURIComponent(t);if(n===t)break;t=n}catch{throw new w(`${e} contains invalid URL encoding.`)}if(t.includes("/")||t.includes("\\")||t.includes("\0")||t==="."||t==="..")throw new w(`${e} is not a valid storage path segment.`);return t}a(sr,"validatePathSegment");function kt(r){if(!Number.isInteger(r)||r<=0||r>ye)throw new w(`Signed URL expiry must be an integer between 1 and ${ye} seconds.`);return r}a(kt,"validateSignedURLTTL");async function _(r){let e=await r;return e.error?{data:null,error:Et(e.error)}:e.data===null?{data:null,error:{name:"CloudStorageResponseError",message:"Storage API returned neither data nor an error."}}:{data:e.data,error:null}}a(_,"mapStorageResult");function Et(r){if(r instanceof Error){let e=r;return{name:e.name,message:e.message,status:e.status,statusCode:e.statusCode,code:e.code,cause:r}}return{name:"CloudStorageError",message:String(r),cause:r}}a(Et,"normalizeStorageError");var se=class{static{a(this,"WorkBuddyCloudClient")}config;database;auth;storage;llm;constructor(e,t={}){this.config=e,this.auth=new D(e,we(e,oe),{storage:t.storage,workBuddyMiniProgram:t.workBuddyMiniProgram});let s=we(e,()=>this.auth.getAccessToken());this.database=et(e,s),this.storage=xt(e,s),this.llm=new M(e,s)}get endpoint(){return this.config.endpoint}get oauthRelayBaseUrl(){return this.config.oauthRelayBaseUrl}};function vt(r){return new se(je(r),{storage:r.storage})}a(vt,"createWorkBuddyCloud");function Pt(r){return r.kind==="unauthenticated"||r.code==="invalid_grant"}a(Pt,"shouldClearCredentials");return $t(nr);})();
+</script>
+<script>
+(function(){
+  var publicConfig={
+    endpoint:'https://onem-smart.app.workbuddy.host',
+    oauthRelayBaseUrl:'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
+    publishableKey:'wbpk_O2bzU9TdhY27uXHTm6wdeA_lh0BG9EEvO172phTDhVARQ5I31PNfAFW'
+  };
+  var cloud=null;
+  try{
+    cloud=WorkBuddyCloud.createWorkBuddyCloud({
+      endpoint:publicConfig.endpoint,
+      oauthRelayBaseUrl:publicConfig.oauthRelayBaseUrl,
+      publishableKey:publicConfig.publishableKey
+    });
+  }catch(e){cloud=null;}
+  var btn=document.getElementById('submit'), ph=document.getElementById('phone'), msg=document.getElementById('msg');
+
+  /* 匿名访问数据埋点：仅我方后台可读，访客端只有写入权限 */
+  var VK='onem_vid';
+  function rid(){ return 'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,10); }
+  function load(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function store(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  var vid=load(VK); if(!vid){ vid=rid(); store(VK,vid); }
+  var sid=rid(), t0=Date.now(), maxScroll=0, left=false;
+  var ua=navigator.userAgent||'';
+  var device=/MicroMessenger/i.test(ua)?'微信':/iPhone|iPad|iPod/i.test(ua)?'iOS':/Android/i.test(ua)?'Android':/Macintosh/i.test(ua)?'Mac':/Windows/i.test(ua)?'Windows':'其他';
+  var qs=new URLSearchParams(location.search);
+  function base(){
+    return { visitor_id:vid, session_id:sid,
+      sharecode:qs.get('sharecode')||'', path:location.pathname||'/',
+      referrer:document.referrer||'', ua:ua, device:device,
+      screen:(screen.width||0)+'x'+(screen.height||0), lang:navigator.language||'' };
+  }
+  function track(event,extra){
+    if(!cloud) return;
+    var row=base(); row.event=event; row.scroll_pct=maxScroll;
+    row.duration_ms=Math.min(Date.now()-t0,3600000);
+    if(extra) for(var k in extra) row[k]=extra[k];
+    try{ cloud.database.from('visits').insert(row).then(function(){},function(){}); }catch(e){}
+  }
+  track('pageview');
+  var tick=false;
+  window.addEventListener('scroll',function(){
+    if(tick) return; tick=true;
+    setTimeout(function(){ tick=false;
+      var h=document.documentElement.scrollHeight-window.innerHeight;
+      var p=h>0?Math.round(Math.min(window.scrollY,h)/h*100):100;
+      if(p>maxScroll) maxScroll=p;
+    },400);
+  },{passive:true});
+  setInterval(function(){ if(!document.hidden) track('heartbeat'); },30000);
+  function leave(){ if(left) return; left=true; track('leave'); }
+  window.addEventListener('pagehide',leave);
+  window.addEventListener('beforeunload',leave);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) leave(); });
+
+  var crow=document.getElementById('crow'), succ=document.getElementById('csucc'), again=document.getElementById('again');
+  function show(t,e){msg.style.display='';msg.textContent=t;msg.className='msg'+(e?' err':'');}
+  function success(v){
+    crow.style.display='none';
+    msg.style.display='none';
+    succ.hidden=false;
+    ph.value='';
+    btn.disabled=false;
+    if(v) track('lead',{phone:v});
+  }
+  function reset(){
+    succ.hidden=true;
+    crow.style.display='flex';
+    msg.style.display='';
+    msg.textContent='';
+    msg.className='msg';
+    btn.disabled=false;
+    ph.focus();
+  }
+  again.addEventListener('click',reset);
+  btn.addEventListener('click',function(){
+    var v=ph.value.replace(/\D/g,'');
+    if(!/^1[3-9]\d{9}$/.test(v)){show('请输入有效的 11 位手机号码',true);return;}
+    if(!cloud){show('服务暂不可用，请稍后重试',true);return;}
+    btn.disabled=true; show('正在提交预约…');
+    cloud.database.from('leads').insert({phone:v,source:'onem-smart-note'})
+      .then(function(r){
+        if(r&&r.error) throw r.error;
+        success(v);
+      })
+      .catch(function(){btn.disabled=false;show('提交未成功，请检查网络后重试',true);});
+    setTimeout(function(){btn.disabled=false;},30000);
+  });
+})();
+</script>
+<script>
+(function(){
+  var u='https://weixin.qq.com/sph/ADio0YaNSz';
+  var play=document.getElementById('sphPlay'), tip=document.getElementById('sphTip');
+  if(!play) return;
+  play.addEventListener('click',function(){
+    if(/MicroMessenger/i.test(navigator.userAgent)){ window.location.href=u; return; }
+    tip.hidden=false;
+    setTimeout(function(){ tip.hidden=true; },3500);
+  });
+})();
+</script>
+</body>
+</html>
